@@ -5,7 +5,9 @@ GridGuardian is an AI-native grid operation control room for the E.ON Energy / A
 It is a modular, explainable, safety-constrained operator decision-support system. It is not a chatbot and it is not production autonomous grid control. The product helps a human operator detect, simulate, validate, recommend, and explain grid-operation decisions.
 
 ## Demo Case
+## Demo Video
 
+[Watch the GridGuardian demo](https://youtu.be/MXHPX9hBSzM)
 GridGuardian is demonstrated through the **Munich AI Factory Grid Stress Case**.
 
 This is a fictional but realistic grid-planning scenario inspired by growing AI/data-center and EV charging demand in urban electricity networks.

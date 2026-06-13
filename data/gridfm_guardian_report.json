@@ -1,20 +1,20 @@
 {
-  "scenario_name": "High EV charging + low solar evening ramp",
-  "scenario_description": "Evening demand rises as EV charging accelerates while solar output falls faster than wind and storage can compensate.",
+  "scenario_name": "AI Factory baseload + EV evening peak + low solar output",
+  "scenario_description": "IsarGrid Operations GmbH is evaluating a fictional Munich Tucherpark AI Factory connection with 42 MW initial baseload, 65 MW expansion case, and a 10,000-charger EV rollout in the Munich South corridor during low solar output after 19:00.",
   "prediction_mode": "foundation-model assisted screening",
-  "predicted_risk_level": "high",
-  "predicted_overloaded_lines": [17, 10, 9],
-  "predicted_max_loading": 1.42,
-  "confidence": 0.87,
-  "inference_time_ms": 28,
+  "predicted_risk_level": "High",
+  "predicted_overloaded_lines": ["line_17", "line_10", "transformer_T3"],
+  "predicted_max_loading": 1.58,
+  "confidence": 0.88,
+  "inference_time_ms": 31,
   "solver_validation": {
     "status": "close_match",
     "engine": "GridGuardian Physics Engine",
-    "validated_max_loading": 1.47
+    "validated_max_loading": 1.62
   },
-  "validated_max_loading": 1.47,
-  "prediction_error_pct": 3.4,
-  "recommendation": "Route this case to GridGuardian N-1 Guardian for corrective action planning.",
-  "explanation": "Foundation-model assisted screening, solver validated. The foundation engine accelerates screening. It does not replace solver validation for critical grid decisions.",
+  "validated_max_loading": 1.62,
+  "prediction_error_pct": 2.5,
+  "recommendation": "Route the AI Factory + EV peak case to GridGuardian N-1 Guardian for staged mitigation validation.",
+  "explanation": "The foundation engine rapidly screens the fictional AI Factory + EV peak case and identifies it as high risk. Because the prediction closely matches solver validation, the case is routed to N-1 Guardian before any conditional connection approval.",
   "routed_to_n1_guardian": true
 }

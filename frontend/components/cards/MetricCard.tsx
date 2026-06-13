@@ -26,9 +26,8 @@ export function MetricCard({
         <div className="tiny-label">{label}</div>
         <div className={color}>{icon}</div>
       </div>
-      <div className="text-3xl font-bold text-white">{value}</div>
+      <div className="break-words text-2xl font-bold leading-tight text-white md:text-3xl">{value}</div>
       <p className="mt-2 text-sm leading-5 text-slate-400">{detail}</p>
     </article>
   );
 }
-

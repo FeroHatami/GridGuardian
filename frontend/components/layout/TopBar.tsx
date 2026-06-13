@@ -28,7 +28,7 @@ export function TopBar() {
     <header className="sticky top-0 z-20 border-b border-white/10 bg-surface/80 px-4 py-3 backdrop-blur-xl lg:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="tiny-label">GridGuardian Control Surface</div>
+          <div className="tiny-label">GridGuardian Operator Console</div>
           <div className="mt-1 flex items-center gap-2 text-sm text-slate-300">
             <ShieldCheck size={16} className="text-green" />
             <span>Decision Support Mode</span>
@@ -37,7 +37,7 @@ export function TopBar() {
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-2 rounded-md border border-white/10 bg-white/5 px-3 py-2 text-xs text-slate-300">
             <Server size={15} />
-            Backend <StatusBadge status={health} label={health === "ok" ? "online" : "offline"} />
+            System <StatusBadge status={health} label={health === "ok" ? "online" : "offline"} />
           </div>
           <div className="flex items-center gap-2 rounded-md border border-white/10 bg-white/5 px-3 py-2 text-xs text-slate-300">
             <Clock size={15} />

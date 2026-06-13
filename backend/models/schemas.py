@@ -18,13 +18,13 @@ class NightShiftStartRequest(BaseModel):
 
 
 class EVSimulatorRunRequest(BaseModel):
-    zone: str = Field("South Zone", min_length=1)
+    zone: str = Field("Munich South", min_length=1)
     charger_count: int = Field(10000, ge=1, le=500000)
     charger_power_kw: float = Field(11.0, ge=1.0, le=500.0)
     utilization_pct: float = Field(65.0, ge=0.0, le=100.0)
     start_hour: int = Field(18, ge=0, le=23)
-    end_hour: int = Field(22, ge=0, le=23)
-    smart_charging_enabled: bool = True
+    end_hour: int = Field(23, ge=0, le=23)
+    smart_charging_enabled: bool = False
     v2g_enabled: bool = False
 
 

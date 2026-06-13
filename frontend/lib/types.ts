@@ -31,6 +31,11 @@ export interface CommandCenterData {
   total_generation_mw: number;
   total_load_mw: number;
   renewable_share_pct: number;
+  ai_factory_baseload_mw?: number;
+  ai_factory_expansion_mw?: number;
+  flexible_ai_training_mw?: number;
+  ev_peak_load_mw?: number;
+  combined_new_stress_mw?: number;
   grid_failure_risk: string;
   active_agents: number;
   safety_corrections: number;
@@ -76,7 +81,7 @@ export interface GridFMReport {
   scenario_description: string;
   prediction_mode: string;
   predicted_risk_level: string;
-  predicted_overloaded_lines: number[];
+  predicted_overloaded_lines: string[];
   predicted_max_loading: number;
   confidence: number;
   inference_time_ms: number;
@@ -114,6 +119,7 @@ export interface BenchmarkReport {
     frequency_deviation: number;
     reward: number;
     operator_interventions: number;
+    case_result?: string;
   }[];
   metrics: string[];
   explanation: string;
@@ -121,6 +127,8 @@ export interface BenchmarkReport {
 
 export interface ArchitectureReport {
   modules: { name: string; status: string; description: string }[];
+  case_context?: string;
+  disclaimer?: string;
   challenge_a_workflow: string[];
   challenge_b_workflow: string[];
   combined_workflow: string[];
@@ -201,6 +209,10 @@ export interface EVSimulatorResult {
   zone: string;
   inputs?: EVSimulatorInput;
   added_load_mw: number;
+  ai_factory_baseload_mw?: number;
+  ai_factory_expansion_mw?: number;
+  flexible_ai_training_mw?: number;
+  combined_new_stress_mw?: number;
   smart_shifted_load_mw?: number;
   v2g_support_mw?: number;
   peak_hour: string;
@@ -208,7 +220,10 @@ export interface EVSimulatorResult {
   predicted_risk: string;
   predicted_overloaded_lines: string[];
   max_loading_before: number;
+  unmanaged_max_loading?: number;
+  smart_charging_max_loading?: number;
   max_loading_after: number;
+  staged_safe_loading?: number;
   transformer_risk: string;
   frequency_impact_hz: number;
   forecast: { hour: string; baseline_load_mw: number; ev_load_mw: number; total_load_mw: number }[];

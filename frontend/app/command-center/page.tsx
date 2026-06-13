@@ -44,14 +44,17 @@ export default function CommandCenterPage() {
             <MetricCard label="Frequency Stability" value={`${data.frequency_hz.toFixed(2)} Hz`} detail={data.frequency_status} icon={<Activity />} tone="amber" />
             <MetricCard label="Generation vs Load" value={`${mw(data.total_generation_mw)} / ${mw(data.total_load_mw)}`} detail="Evening ramp imbalance" icon={<Zap />} />
             <MetricCard label="Renewable Share" value={`${data.renewable_share_pct}%`} detail="Wind, solar, storage, hydro" icon={<BatteryCharging />} tone="green" />
-            <MetricCard label="Grid Failure Risk" value={data.grid_failure_risk} detail="Western corridor under watch" icon={<ShieldAlert />} tone="amber" />
+            <MetricCard label="AI Factory Baseload" value={mw(data.ai_factory_baseload_mw ?? 42)} detail="Tucherpark initial connection case" icon={<BatteryCharging />} tone="amber" />
+            <MetricCard label="EV Peak Load" value={mw(data.ev_peak_load_mw ?? 71.5)} detail="10,000 chargers at 65% utilization" icon={<Zap />} tone="amber" />
+            <MetricCard label="Combined New Stress" value={mw(data.combined_new_stress_mw ?? 113.5)} detail="AI baseload + EV evening peak" icon={<ShieldAlert />} tone="red" />
+            <MetricCard label="Grid Failure Risk" value={data.grid_failure_risk} detail="Tucherpark / Munich South corridor" icon={<ShieldAlert />} tone="red" />
             <MetricCard label="Active Regional Agents" value={data.active_agents} detail="Coordinating local observations" icon={<Users />} />
             <MetricCard label="Safety Corrections" value={data.safety_corrections} detail="Unsafe proposals corrected" icon={<ShieldAlert />} tone="amber" />
             <MetricCard label="System Reward" value={data.reward_score} detail="Current agent performance" icon={<Activity />} tone="green" />
           </section>
 
           <section className="grid gap-4 xl:grid-cols-[1.4fr_0.9fr]">
-            <NetworkGraph />
+            <NetworkGraph lines={data.line_status} />
             <LineStatusList lines={data.line_status} />
           </section>
 
@@ -99,4 +102,3 @@ export default function CommandCenterPage() {
     </PageShell>
   );
 }
-

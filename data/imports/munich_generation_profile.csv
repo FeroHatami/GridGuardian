@@ -1,0 +1,5 @@
+timestamp,source,generation_mw
+2026-06-13 18:00,Solar,180
+2026-06-13 19:00,Solar,110
+2026-06-13 19:00,Wind,642
+2026-06-13 20:00,Wind,628

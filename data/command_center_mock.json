@@ -1,107 +1,118 @@
 {
-  "grid_health_score": 82,
-  "frequency_hz": 49.94,
+  "active_case": "Munich AI Factory Grid Stress Case",
+  "customer": "IsarGrid Operations GmbH",
+  "location": "Munich Tucherpark / Munich South grid corridor",
+  "scenario": "AI Factory baseload + EV evening peak + low solar output",
+  "status": "High-risk connection case under validation",
+  "grid_health_score": 78,
+  "frequency_hz": 49.92,
   "frequency_status": "watch",
-  "total_generation_mw": 4820,
-  "total_load_mw": 4910,
-  "renewable_share_pct": 42,
-  "grid_failure_risk": "elevated",
+  "total_generation_mw": 4828,
+  "total_load_mw": 4942,
+  "renewable_share_pct": 39,
+  "ai_factory_baseload_mw": 42,
+  "ai_factory_expansion_mw": 65,
+  "flexible_ai_training_mw": 10,
+  "ev_peak_load_mw": 71.5,
+  "combined_new_stress_mw": 113.5,
+  "grid_failure_risk": "high",
   "active_agents": 6,
-  "safety_corrections": 3,
-  "reward_score": 87,
+  "safety_corrections": 4,
+  "reward_score": 84,
   "regional_agents": [
     {
-      "name": "North Zone Agent",
-      "region": "North Intertie",
+      "name": "AI Factory Load Agent",
+      "region": "Tucherpark AI Factory",
       "status": "watch",
-      "load_mw": 940,
-      "generation_mw": 880,
-      "risk_score": 68,
-      "last_action": "Reduced industrial ramp request by 22 MW"
-    },
-    {
-      "name": "South Zone Agent",
-      "region": "Southern Load Pocket",
-      "status": "corrected",
-      "load_mw": 1160,
-      "generation_mw": 1210,
-      "risk_score": 34,
-      "last_action": "Accepted battery discharge support"
-    },
-    {
-      "name": "East Zone Agent",
-      "region": "East Ring",
-      "status": "stable",
-      "load_mw": 760,
-      "generation_mw": 790,
-      "risk_score": 22,
-      "last_action": "Maintained redispatch reserve"
-    },
-    {
-      "name": "West Zone Agent",
-      "region": "Western Corridor",
-      "status": "stressed",
-      "load_mw": 1320,
-      "generation_mw": 1245,
-      "risk_score": 79,
-      "last_action": "Requested topology review around line 17"
-    },
-    {
-      "name": "Industrial Load Agent",
-      "region": "Industrial Demand Cluster",
-      "status": "watch",
-      "load_mw": 520,
+      "load_mw": 42,
       "generation_mw": 0,
-      "risk_score": 58,
-      "last_action": "Queued flexible load curtailment"
+      "risk_score": 64,
+      "last_action": "Identified 10 MW flexible training workload for deferral"
+    },
+    {
+      "name": "EV Charging Agent",
+      "region": "Munich South charging corridor",
+      "status": "stressed",
+      "load_mw": 71.5,
+      "generation_mw": 0,
+      "risk_score": 78,
+      "last_action": "Queued 30% smart-charging shift after 23:00"
+    },
+    {
+      "name": "Munich South Zone Agent",
+      "region": "Munich South load pocket",
+      "status": "stressed",
+      "load_mw": 1260,
+      "generation_mw": 1185,
+      "risk_score": 74,
+      "last_action": "Requested N-1 validation for line_17 contingency"
+    },
+    {
+      "name": "Tucherpark Corridor Agent",
+      "region": "Tucherpark / West Hub corridor",
+      "status": "critical",
+      "load_mw": 1385,
+      "generation_mw": 1268,
+      "risk_score": 86,
+      "last_action": "Flagged transformer_T3 high margin risk"
+    },
+    {
+      "name": "Storage Coordination Agent",
+      "region": "Local battery and reserve support",
+      "status": "corrected",
+      "load_mw": 0,
+      "generation_mw": 38,
+      "risk_score": 42,
+      "last_action": "Prepared local storage support for evening peak"
     },
     {
       "name": "Renewable Balancing Agent",
-      "region": "Renewable Fleet",
-      "status": "corrected",
-      "load_mw": 210,
-      "generation_mw": 695,
-      "risk_score": 41,
-      "last_action": "Smoothed low-solar evening ramp"
+      "region": "Low-solar renewable fleet",
+      "status": "watch",
+      "load_mw": 0,
+      "generation_mw": 642,
+      "risk_score": 53,
+      "last_action": "Adjusted forecast for low solar after 19:00 and moderate wind output"
     }
   ],
   "line_status": [
-    {"id": "Line 17", "from": "West Hub", "to": "North Intertie", "loading": 1.73, "status": "critical"},
-    {"id": "Line 10", "from": "West Hub", "to": "South Load Pocket", "loading": 1.63, "status": "critical"},
-    {"id": "Line 9", "from": "East Ring", "to": "West Hub", "loading": 1.14, "status": "watch"},
-    {"id": "Line 1", "from": "North Intertie", "to": "East Ring", "loading": 0.91, "status": "watch"},
-    {"id": "Line 3", "from": "South Load Pocket", "to": "East Ring", "loading": 0.76, "status": "stable"}
+    {"id": "line_17", "from": "Tucherpark Corridor", "to": "North Intertie", "loading": 1.86, "status": "critical"},
+    {"id": "line_10", "from": "Tucherpark Corridor", "to": "Munich South", "loading": 1.41, "status": "critical"},
+    {"id": "transformer_T3", "from": "Tucherpark Corridor", "to": "AI Factory Connection", "loading": 1.22, "status": "warning"},
+    {"id": "feeder_S4", "from": "Munich South", "to": "EV Charging Corridor", "loading": 0.94, "status": "watch"},
+    {"id": "line_9", "from": "East Ring", "to": "Tucherpark Corridor", "loading": 1.18, "status": "watch"}
   ],
   "generation_mix": [
-    {"name": "Gas", "value": 31},
-    {"name": "Wind", "value": 24},
-    {"name": "Solar", "value": 18},
+    {"name": "Gas", "value": 32},
+    {"name": "Wind", "value": 25},
+    {"name": "Solar", "value": 10},
     {"name": "Hydro", "value": 8},
-    {"name": "Storage", "value": 7},
-    {"name": "Imports", "value": 12}
+    {"name": "Storage", "value": 9},
+    {"name": "Imports", "value": 16}
   ],
   "frequency_history": [
-    {"time": "18:00", "frequency": 50.01},
-    {"time": "18:05", "frequency": 49.99},
-    {"time": "18:10", "frequency": 49.97},
-    {"time": "18:15", "frequency": 49.95},
-    {"time": "18:20", "frequency": 49.92},
-    {"time": "18:25", "frequency": 49.94},
-    {"time": "18:30", "frequency": 49.94}
+    {"time": "18:00", "frequency": 50.00},
+    {"time": "18:30", "frequency": 49.97},
+    {"time": "19:00", "frequency": 49.94},
+    {"time": "19:30", "frequency": 49.92},
+    {"time": "20:00", "frequency": 49.91},
+    {"time": "21:00", "frequency": 49.92},
+    {"time": "22:00", "frequency": 49.94}
   ],
   "risk_history": [
-    {"time": "18:00", "risk": 34},
-    {"time": "18:05", "risk": 39},
-    {"time": "18:10", "risk": 47},
-    {"time": "18:15", "risk": 61},
-    {"time": "18:20", "risk": 74},
-    {"time": "18:25", "risk": 69},
-    {"time": "18:30", "risk": 64}
+    {"time": "18:00", "risk": 44},
+    {"time": "18:30", "risk": 56},
+    {"time": "19:00", "risk": 68},
+    {"time": "19:30", "risk": 79},
+    {"time": "20:00", "risk": 84},
+    {"time": "21:00", "risk": 77},
+    {"time": "22:00", "risk": 63}
   ],
   "safety_events": [
-    {"time": "18:13", "severity": "warning", "message": "North Zone Agent action clamped to ramp-rate limit"},
-    {"time": "18:18", "severity": "critical", "message": "Topology opening request blocked because islanding risk was detected"},
-    {"time": "18:24", "severity": "warning", "message": "Industrial Load Agent request corrected to stay within flexible load band"}
+    {"time": "18:42", "severity": "warning", "message": "AI Factory Load Agent marked 10 MW training batch as deferrable"},
+    {"time": "19:05", "severity": "critical", "message": "line_17 contingency created corridor overload during combined AI Factory + EV peak"},
+    {"time": "19:18", "severity": "warning", "message": "EV Charging Agent shifted 30% of unmanaged charging demand after 23:00"},
+    {"time": "19:24", "severity": "warning", "message": "transformer_T3 margin review queued before conditional connection approval"}
   ],
-  "explanation": "GridGuardian monitors regional agents, safety corrections, grid frequency, and overload risk in one operator-first control room. The current evening-ramp scenario shows high load, low solar output, rising EV charging, and elevated overload risk around the western corridor."
+  "explanation": "GridGuardian is monitoring the fictional Munich AI Factory Grid Stress Case for IsarGrid Operations GmbH. The Tucherpark AI Factory adds 42 MW baseload while a 10,000-charger EV rollout adds 71.5 MW during the Munich South evening peak. Low solar after 19:00 and active industrial demand push the combined new stress to 113.5 MW, making line_17, line_10, transformer_T3, and feeder_S4 the assets to validate before conditional approval."
 }

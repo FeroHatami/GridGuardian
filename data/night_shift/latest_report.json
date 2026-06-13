@@ -1,263 +1,256 @@
 {
   "status": "completed",
-  "mode_label": "Autonomous simulation mode for overnight grid supervision.",
+  "mode_label": "Autonomous supervision for the fictional Munich AI Factory + EV connection test.",
   "shift_window": "22:00-06:00",
-  "started_at": "2026-06-13T11:19:17.796478+00:00",
-  "completed_at": "2026-06-13T11:19:17.796486+00:00",
-  "import_id": "import_34458624e2",
+  "started_at": "2026-06-13T12:23:32.426562+00:00",
+  "completed_at": "2026-06-13T12:23:32.426587+00:00",
+  "import_id": null,
   "step_minutes": 60,
   "timeline": [
     {
       "time": "22:00",
-      "agent": "North Zone Agent",
-      "event": "Autonomous supervision step completed",
-      "risk": "stable",
-      "risk_score": 42,
-      "frequency_hz": 50.0,
-      "action": "Balanced local reserve and monitored frequency",
-      "result": "No operator approval required",
-      "operator_note": "Continue monitoring overnight trend."
+      "agent": "GridGuardian Night Shift",
+      "event": "Night Shift starts with AI Factory + EV case loaded",
+      "risk": "high",
+      "risk_score": 78,
+      "frequency_hz": 49.92,
+      "action": "Loaded Munich AI Factory Grid Stress Case for autonomous supervision",
+      "result": "High-risk connection case under validation",
+      "operator_note": "Keep Decision Support Mode active for the overnight test window."
+    },
+    {
+      "time": "22:15",
+      "agent": "EV Charging Agent",
+      "event": "EV Charging Agent detects tail-load above forecast",
+      "risk": "high",
+      "risk_score": 81,
+      "frequency_hz": 49.91,
+      "action": "Flagged EV charging tail after the 18:00-23:00 rollout window",
+      "result": "line_17 and transformer_T3 remain above watch threshold",
+      "operator_note": "Prepare smart-charging constraint before conditional approval."
+    },
+    {
+      "time": "22:30",
+      "agent": "AI Factory Load Agent",
+      "event": "AI Factory Load Agent identifies 10 MW flexible training workload",
+      "risk": "high",
+      "risk_score": 79,
+      "frequency_hz": 49.92,
+      "action": "Marked 10 MW AI training load as deferrable",
+      "result": "Flexible load available for staged mitigation",
+      "operator_note": "AI workload flexibility is required for the safe plan."
     },
     {
       "time": "23:00",
-      "agent": "South Zone Agent",
-      "event": "EV load ramp detected",
-      "risk": "watch",
-      "risk_score": 54,
-      "frequency_hz": 49.96,
-      "action": "Triggered N-1 Guardian scan",
-      "result": "Line 17 risk increased",
-      "operator_note": "Monitor transformer margin and prepare redispatch."
+      "agent": "GridGuardian Safety Layer",
+      "event": "Safety layer triggers N-1 check for line_17",
+      "risk": "high",
+      "risk_score": 83,
+      "frequency_hz": 49.9,
+      "action": "Routed line_17 outage during AI Factory + EV evening peak to N-1 Guardian",
+      "result": "Unmanaged contingency reaches 1.86x loading",
+      "operator_note": "Do not approve the connection without staged mitigation."
     },
     {
-      "time": "00:00",
-      "agent": "West Zone Agent",
-      "event": "Line loading risk increased",
+      "time": "23:15",
+      "agent": "EV Charging Agent",
+      "event": "30% EV charging shifted after 23:00",
       "risk": "elevated",
-      "risk_score": 66,
-      "frequency_hz": 49.91,
-      "action": "Prepared corrective recommendation",
-      "result": "Redispatch option queued",
-      "operator_note": "Keep Decision Support Mode active."
+      "risk_score": 63,
+      "frequency_hz": 49.95,
+      "action": "Applied smart-charging shift to the Munich South rollout",
+      "result": "Corridor loading reduced toward the 1.24x smart-charging case",
+      "operator_note": "Keep transformer_T3 margin review open."
     },
     {
-      "time": "01:00",
-      "agent": "Renewable Balancing Agent",
-      "event": "Line loading risk increased",
+      "time": "00:30",
+      "agent": "Storage Coordination Agent",
+      "event": "Storage Coordination Agent stabilizes frequency",
       "risk": "elevated",
-      "risk_score": 61,
-      "frequency_hz": 49.93,
-      "action": "Prepared corrective recommendation",
-      "result": "Redispatch option queued",
-      "operator_note": "Keep Decision Support Mode active."
+      "risk_score": 55,
+      "frequency_hz": 49.99,
+      "action": "Activated local storage support for the Tucherpark / Munich South corridor",
+      "result": "Frequency returned near the 50 Hz target",
+      "operator_note": "Storage support remains part of the conditional approval package."
     },
     {
       "time": "02:00",
-      "agent": "Industrial Load Agent",
-      "event": "Autonomous supervision step completed",
+      "agent": "AI Factory Load Agent",
+      "event": "AI workload deferral reduces corridor stress",
       "risk": "watch",
-      "risk_score": 49,
-      "frequency_hz": 49.98,
-      "action": "Balanced local reserve and monitored frequency",
-      "result": "No operator approval required",
-      "operator_note": "Continue monitoring overnight trend."
-    },
-    {
-      "time": "03:00",
-      "agent": "GridGuardian Safety Layer",
-      "event": "Autonomous supervision step completed",
-      "risk": "stable",
-      "risk_score": 43,
+      "risk_score": 42,
       "frequency_hz": 50.01,
-      "action": "Balanced local reserve and monitored frequency",
-      "result": "No operator approval required",
-      "operator_note": "Continue monitoring overnight trend."
+      "action": "Deferred 10 MW flexible AI training workload",
+      "result": "Staged safe plan reaches 0.94x loading",
+      "operator_note": "Connection is acceptable only while flexibility constraints remain active."
     },
     {
-      "time": "04:00",
-      "agent": "North Zone Agent",
-      "event": "Autonomous supervision step completed",
-      "risk": "stable",
-      "risk_score": 38,
-      "frequency_hz": 50.02,
-      "action": "Balanced local reserve and monitored frequency",
-      "result": "No operator approval required",
-      "operator_note": "Continue monitoring overnight trend."
-    },
-    {
-      "time": "05:00",
-      "agent": "South Zone Agent",
-      "event": "Autonomous supervision step completed",
+      "time": "05:30",
+      "agent": "GridGuardian Night Shift",
+      "event": "Morning report generated",
       "risk": "watch",
-      "risk_score": 45,
-      "frequency_hz": 49.97,
-      "action": "Balanced local reserve and monitored frequency",
-      "result": "No operator approval required",
-      "operator_note": "Continue monitoring overnight trend."
-    },
-    {
-      "time": "06:00",
-      "agent": "West Zone Agent",
-      "event": "Autonomous supervision step completed",
-      "risk": "watch",
-      "risk_score": 52,
-      "frequency_hz": 49.95,
-      "action": "Balanced local reserve and monitored frequency",
-      "result": "No operator approval required",
-      "operator_note": "Continue monitoring overnight trend."
+      "risk_score": 39,
+      "frequency_hz": 50.0,
+      "action": "Prepared morning handoff for operator review",
+      "result": "Risk reduced from high to watch",
+      "operator_note": "Approve only with smart charging, AI workload flexibility, and transformer_T3 margin review."
     }
   ],
   "frequency_history": [
     {
       "time": "22:00",
-      "frequency": 50.0
+      "frequency": 49.92
     },
     {
-      "time": "23:00",
-      "frequency": 49.96
-    },
-    {
-      "time": "00:00",
+      "time": "22:15",
       "frequency": 49.91
     },
     {
-      "time": "01:00",
-      "frequency": 49.93
+      "time": "22:30",
+      "frequency": 49.92
+    },
+    {
+      "time": "23:00",
+      "frequency": 49.9
+    },
+    {
+      "time": "23:15",
+      "frequency": 49.95
+    },
+    {
+      "time": "00:30",
+      "frequency": 49.99
     },
     {
       "time": "02:00",
-      "frequency": 49.98
-    },
-    {
-      "time": "03:00",
       "frequency": 50.01
     },
     {
-      "time": "04:00",
-      "frequency": 50.02
-    },
-    {
-      "time": "05:00",
-      "frequency": 49.97
-    },
-    {
-      "time": "06:00",
-      "frequency": 49.95
+      "time": "05:30",
+      "frequency": 50.0
     }
   ],
   "risk_history": [
     {
       "time": "22:00",
-      "risk": 42
+      "risk": 78
+    },
+    {
+      "time": "22:15",
+      "risk": 81
+    },
+    {
+      "time": "22:30",
+      "risk": 79
     },
     {
       "time": "23:00",
-      "risk": 54
+      "risk": 83
     },
     {
-      "time": "00:00",
-      "risk": 66
+      "time": "23:15",
+      "risk": 63
     },
     {
-      "time": "01:00",
-      "risk": 61
+      "time": "00:30",
+      "risk": 55
     },
     {
       "time": "02:00",
-      "risk": 49
+      "risk": 42
     },
     {
-      "time": "03:00",
-      "risk": 43
-    },
-    {
-      "time": "04:00",
-      "risk": 38
-    },
-    {
-      "time": "05:00",
-      "risk": 45
-    },
-    {
-      "time": "06:00",
-      "risk": 52
+      "time": "05:30",
+      "risk": 39
     }
   ],
   "agent_decisions": [
     {
       "time": "22:00",
-      "agent": "North Zone Agent",
-      "decision": "Balanced local reserve and monitored frequency",
-      "result": "No operator approval required"
+      "agent": "GridGuardian Night Shift",
+      "decision": "Loaded Munich AI Factory Grid Stress Case for autonomous supervision",
+      "result": "High-risk connection case under validation"
+    },
+    {
+      "time": "22:15",
+      "agent": "EV Charging Agent",
+      "decision": "Flagged EV charging tail after the 18:00-23:00 rollout window",
+      "result": "line_17 and transformer_T3 remain above watch threshold"
+    },
+    {
+      "time": "22:30",
+      "agent": "AI Factory Load Agent",
+      "decision": "Marked 10 MW AI training load as deferrable",
+      "result": "Flexible load available for staged mitigation"
     },
     {
       "time": "23:00",
-      "agent": "South Zone Agent",
-      "decision": "Triggered N-1 Guardian scan",
-      "result": "Line 17 risk increased"
+      "agent": "GridGuardian Safety Layer",
+      "decision": "Routed line_17 outage during AI Factory + EV evening peak to N-1 Guardian",
+      "result": "Unmanaged contingency reaches 1.86x loading"
     },
     {
-      "time": "00:00",
-      "agent": "West Zone Agent",
-      "decision": "Prepared corrective recommendation",
-      "result": "Redispatch option queued"
+      "time": "23:15",
+      "agent": "EV Charging Agent",
+      "decision": "Applied smart-charging shift to the Munich South rollout",
+      "result": "Corridor loading reduced toward the 1.24x smart-charging case"
     },
     {
-      "time": "01:00",
-      "agent": "Renewable Balancing Agent",
-      "decision": "Prepared corrective recommendation",
-      "result": "Redispatch option queued"
+      "time": "00:30",
+      "agent": "Storage Coordination Agent",
+      "decision": "Activated local storage support for the Tucherpark / Munich South corridor",
+      "result": "Frequency returned near the 50 Hz target"
     },
     {
       "time": "02:00",
-      "agent": "Industrial Load Agent",
-      "decision": "Balanced local reserve and monitored frequency",
-      "result": "No operator approval required"
+      "agent": "AI Factory Load Agent",
+      "decision": "Deferred 10 MW flexible AI training workload",
+      "result": "Staged safe plan reaches 0.94x loading"
     },
     {
-      "time": "03:00",
-      "agent": "GridGuardian Safety Layer",
-      "decision": "Balanced local reserve and monitored frequency",
-      "result": "No operator approval required"
-    },
-    {
-      "time": "04:00",
-      "agent": "North Zone Agent",
-      "decision": "Balanced local reserve and monitored frequency",
-      "result": "No operator approval required"
-    },
-    {
-      "time": "05:00",
-      "agent": "South Zone Agent",
-      "decision": "Balanced local reserve and monitored frequency",
-      "result": "No operator approval required"
-    },
-    {
-      "time": "06:00",
-      "agent": "West Zone Agent",
-      "decision": "Balanced local reserve and monitored frequency",
-      "result": "No operator approval required"
+      "time": "05:30",
+      "agent": "GridGuardian Night Shift",
+      "decision": "Prepared morning handoff for operator review",
+      "result": "Risk reduced from high to watch"
     }
   ],
   "safety_interventions": [
     {
-      "time": "00:00",
-      "agent": "West Zone Agent",
-      "intervention": "Safety correction applied before recommendation was trusted.",
-      "risk": "elevated"
+      "time": "22:00",
+      "agent": "GridGuardian Night Shift",
+      "intervention": "Loaded Munich AI Factory Grid Stress Case for autonomous supervision",
+      "risk": "high"
     },
     {
-      "time": "01:00",
-      "agent": "Renewable Balancing Agent",
-      "intervention": "Safety correction applied before recommendation was trusted.",
-      "risk": "elevated"
+      "time": "22:15",
+      "agent": "EV Charging Agent",
+      "intervention": "Flagged EV charging tail after the 18:00-23:00 rollout window",
+      "risk": "high"
     },
     {
-      "time": "03:00",
+      "time": "22:30",
+      "agent": "AI Factory Load Agent",
+      "intervention": "Marked 10 MW AI training load as deferrable",
+      "risk": "high"
+    },
+    {
+      "time": "23:00",
       "agent": "GridGuardian Safety Layer",
-      "intervention": "Safety correction applied before recommendation was trusted.",
-      "risk": "stable"
+      "intervention": "Routed line_17 outage during AI Factory + EV evening peak to N-1 Guardian",
+      "risk": "high"
+    },
+    {
+      "time": "23:15",
+      "agent": "EV Charging Agent",
+      "intervention": "Applied smart-charging shift to the Munich South rollout",
+      "risk": "elevated"
+    },
+    {
+      "time": "00:30",
+      "agent": "Storage Coordination Agent",
+      "intervention": "Activated local storage support for the Tucherpark / Munich South corridor",
+      "risk": "elevated"
     }
   ],
-  "morning_report": "Night Shift completed the 22:00-06:00 simulation. Autonomous agents detected the EV load ramp, triggered an N-1 scan when risk increased, applied safety corrections, and left a morning handoff recommending transformer-margin review and redispatch preparation before approving higher EV charging load."
+  "morning_report": "Grid risk reduced from high to watch. Conditional connection remains acceptable only with smart charging, AI workload flexibility, and transformer_T3 margin review."
 }

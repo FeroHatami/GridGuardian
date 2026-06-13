@@ -1,0 +1,14 @@
+{
+  "import_id": "munich_ai_factory_load_profile",
+  "filename": "munich_ai_factory_load_profile.csv",
+  "schema": "ai_factory_load_profile",
+  "scenario_name": "Munich AI Factory Grid Stress Case",
+  "usable_by": ["Night Shift", "GridGuardian Command Center", "GridGuardian GridFM Guardian", "GridGuardian N-1 Guardian"],
+  "preview_rows": [
+    {"timestamp": "2026-06-13 18:00", "site": "Tucherpark AI Factory", "load_mw": "42", "flexible_mw": "10"},
+    {"timestamp": "2026-06-13 19:00", "site": "Tucherpark AI Factory", "load_mw": "44", "flexible_mw": "11"},
+    {"timestamp": "2026-06-13 20:00", "site": "Tucherpark AI Factory", "load_mw": "46", "flexible_mw": "12"}
+  ],
+  "created_at": "2026-06-13T00:00:00+00:00",
+  "summary": "3 rows normalized as AI Factory load profile for IsarGrid's fictional Munich Tucherpark connection case."
+}

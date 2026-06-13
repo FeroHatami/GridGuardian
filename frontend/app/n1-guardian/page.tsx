@@ -44,7 +44,13 @@ export default function N1GuardianPage() {
 
           {data.after_loading > 1.0 && (
             <div className="rounded-lg border border-amber/40 bg-amber/10 p-4 text-sm text-amber">
-              Risk reduced, but grid is not fully safe. Further redispatch or curtailment is required.
+              Stage 1 reduces risk, but the grid is not fully safe until staged flexibility is applied.
+            </div>
+          )}
+
+          {data.stage_two_is_safe && data.stage_two_loading && (
+            <div className="rounded-lg border border-green/40 bg-green/10 p-4 text-sm text-green">
+              Safe after staged plan: smart charging, 10 MW AI workload deferral, and local storage reduce loading to {loading(data.stage_two_loading)}.
             </div>
           )}
 

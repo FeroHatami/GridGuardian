@@ -58,6 +58,14 @@ export default function ArchitecturePage() {
             ))}
           </section>
 
+          {data.case_context && (
+            <section className="panel rounded-lg p-5">
+              <h3 className="font-semibold text-white">Demo Case Boundary</h3>
+              <p className="mt-3 text-sm leading-7 text-slate-300">{data.case_context}</p>
+              {data.disclaimer && <p className="mt-2 text-xs leading-5 text-slate-400">{data.disclaimer}</p>}
+            </section>
+          )}
+
           <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {data.modules.map((module, index) => (
               <ModuleCard
@@ -106,4 +114,3 @@ export default function ArchitecturePage() {
     </PageShell>
   );
 }
-

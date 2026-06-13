@@ -14,6 +14,7 @@ from utils.storage import ensure_dir, read_json, utc_now, write_json
 REGISTRY_PATH = IMPORTS_DIR / "import_registry.json"
 
 SUPPORTED_SCHEMAS = {
+    "ai_factory_load_profile": ["timestamp", "site", "load_mw", "flexible_mw"],
     "load_profile": ["timestamp", "zone", "load_mw"],
     "generation_profile": ["timestamp", "source", "generation_mw"],
     "ev_charger_scenario": [
@@ -151,6 +152,8 @@ class GridGuardianDataImportEngine:
     def _usable_by(self, schema: str) -> list[str]:
         if schema == "ev_charger_scenario":
             return ["Night Shift", "EV Scenario Simulator", "GridGuardian N-1 Guardian"]
+        if schema == "ai_factory_load_profile":
+            return ["Night Shift", "GridGuardian Command Center", "GridGuardian GridFM Guardian", "GridGuardian N-1 Guardian"]
         if schema in {"load_profile", "generation_profile", "grid_asset_profile"}:
             return ["Night Shift", "GridGuardian Command Center", "GridGuardian GridFM Guardian"]
         return ["GridGuardian"]

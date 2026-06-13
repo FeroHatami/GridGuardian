@@ -15,13 +15,13 @@ import { loading, mw } from "@/lib/format";
 import type { EVSimulatorInput, EVSimulatorResult } from "@/lib/types";
 
 const defaultInput: EVSimulatorInput = {
-  zone: "South Zone",
+  zone: "Munich South",
   charger_count: 10000,
   charger_power_kw: 11,
   utilization_pct: 65,
   start_hour: 18,
-  end_hour: 22,
-  smart_charging_enabled: true,
+  end_hour: 23,
+  smart_charging_enabled: false,
   v2g_enabled: false
 };
 
@@ -59,16 +59,18 @@ export default function EVSimulatorPage() {
 
   const comparison = result
     ? [
-        { name: "Before", loading: result.max_loading_before },
-        { name: "After", loading: result.max_loading_after }
+        { name: "Base", loading: result.max_loading_before },
+        { name: "Unmanaged", loading: result.unmanaged_max_loading ?? result.max_loading_after },
+        { name: "Smart", loading: result.smart_charging_max_loading ?? 1.24 },
+        { name: "Staged", loading: result.staged_safe_loading ?? 0.94 }
       ]
     : [];
 
   return (
     <PageShell
       eyebrow="GridGuardian EV Scenario Simulator"
-      title="Simulate EV charging pressure before it reaches the grid"
-      description="Model charger adoption, smart charging, V2G support, overload risk, transformer margin, frequency impact, and route high-risk cases into N-1 Guardian."
+      title="Simulate AI Factory + EV connection pressure before approval"
+      description="Model the fictional IsarGrid Tucherpark AI Factory baseload together with the Munich South 10,000-charger EV rollout, then route high-risk cases into GridFM and N-1 validation."
     >
       <div className="grid-page">
         <section className="grid gap-4 xl:grid-cols-[0.85fr_1.15fr]">
@@ -114,10 +116,12 @@ export default function EVSimulatorPage() {
           </article>
 
           <div className="grid gap-4 md:grid-cols-2">
-            <MetricCard label="Added Load" value={result ? mw(result.added_load_mw) : "71.5 MW"} detail="charger_count x power x utilization" icon={<Zap />} tone="amber" />
+            <MetricCard label="AI Factory Baseload" value={mw(result?.ai_factory_baseload_mw ?? 42)} detail="Tucherpark initial connection" icon={<BatteryCharging />} tone="amber" />
+            <MetricCard label="EV Peak Load" value={result ? mw(result.added_load_mw) : "71.5 MW"} detail="10,000 x 11 kW x 65%" icon={<Zap />} tone="amber" />
+            <MetricCard label="Combined New Stress" value={mw(result?.combined_new_stress_mw ?? 113.5)} detail="AI baseload + EV evening peak" icon={<Route />} tone="red" />
             <MetricCard label="Risk Level" value={result?.predicted_risk ?? "high"} detail="Predicted overload state" icon={<BatteryCharging />} tone="red" />
-            <MetricCard label="Before Peak Loading" value={result ? loading(result.max_loading_before) : "0.91x"} detail="Baseline corridor stress" icon={<Route />} />
-            <MetricCard label="After Peak Loading" value={result ? loading(result.max_loading_after) : "1.34x"} detail="EV charging scenario" icon={<Route />} tone="red" />
+            <MetricCard label="Unmanaged Loading" value={result ? loading(result.unmanaged_max_loading ?? result.max_loading_after) : "1.58x"} detail="No staged mitigation" icon={<Route />} tone="red" />
+            <MetricCard label="Staged Safe Plan" value={loading(result?.staged_safe_loading ?? 0.94)} detail="Smart EV + AI flexibility + storage" icon={<Route />} tone="green" />
           </div>
         </section>
 
@@ -140,7 +144,7 @@ export default function EVSimulatorPage() {
                 </ResponsiveContainer>
               </div>
               <div className="panel h-80 rounded-lg p-4">
-                <div className="mb-4 font-semibold text-white">Before/After Loading Comparison</div>
+                <div className="mb-4 font-semibold text-white">Connection Loading Comparison</div>
                 <ResponsiveContainer width="100%" height="82%">
                   <BarChart data={comparison}>
                     <XAxis dataKey="name" stroke="#6f818b" tickLine={false} axisLine={false} />
@@ -177,7 +181,14 @@ export default function EVSimulatorPage() {
                     onClick={() => setHandoffStatus(`Queued ${result.scenario} for GridGuardian N-1 Guardian validation.`)}
                     type="button"
                   >
-                    Send to N-1 Guardian
+                    Route to N-1 Guardian
+                  </button>
+                  <button
+                    className="rounded-md border border-cyan/40 bg-cyan/10 px-3 py-2 text-xs font-semibold text-cyan"
+                    onClick={() => setHandoffStatus(`Queued ${result.scenario} for GridGuardian GridFM fast screening.`)}
+                    type="button"
+                  >
+                    Route to GridFM Guardian
                   </button>
                   <button
                     className="rounded-md border border-green/40 bg-green/10 px-3 py-2 text-xs font-semibold text-green"

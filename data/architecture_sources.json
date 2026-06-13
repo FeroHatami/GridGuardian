@@ -36,37 +36,40 @@
       "description": "Classifies loading results and reserves critical decisions for solver validation."
     }
   ],
+  "case_context": "GridGuardian is demonstrated through a fictional Munich AI Factory Grid Stress Case inspired by real AI infrastructure expansion in Munich. It does not claim any real customer deployment.",
+  "disclaimer": "This is a fictional but realistic grid-planning case for hackathon demonstration.",
   "challenge_a_workflow": [
-    "Monitor regional agents and grid stress",
-    "Screen N-1 contingencies",
-    "Rank dangerous failures",
-    "Recommend corrective action",
-    "Validate with physics",
-    "Explain to the operator"
+    "Monitor AI Factory, EV charging, renewable balancing, and Munich South corridor agents",
+    "Screen N-1 contingencies for line_17, line_10, transformer_T3, and feeder_S4",
+    "Rank dangerous failures under combined 113.5 MW new stress",
+    "Recommend staged corrective action",
+    "Validate loading with physics-backed checks",
+    "Explain conditional approval constraints to the operator"
   ],
   "challenge_b_workflow": [
-    "Generate high-load what-if scenario",
-    "Run foundation-model assisted screening",
-    "Predict risk and overloaded assets",
-    "Route high-risk cases to N-1 Guardian",
-    "Validate critical results with solver"
+    "Load the fictional Munich AI Factory + EV planning scenario",
+    "Run foundation-model assisted screening in 31 ms",
+    "Predict high risk and overloaded assets",
+    "Route line_17 and transformer_T3 risk to N-1 Guardian",
+    "Validate critical results with solver comparison"
   ],
   "combined_workflow": [
-    "GridFM Guardian rapidly screens many possible scenarios",
-    "N-1 Guardian identifies dangerous contingencies",
-    "Corrective Engine proposes operator actions",
-    "Physics Engine validates critical results",
-    "Operator Copilot explains the result",
+    "GridFM Guardian rapidly screens the AI Factory + EV evening peak case",
+    "N-1 Guardian identifies the line_17 contingency",
+    "Corrective Engine proposes corridor switching and flexibility actions",
+    "Physics Engine validates the staged safe plan",
+    "Operator Copilot explains the conditional approval decision",
     "Human operator remains in control"
   ],
   "data_flow": [
+    "Fictional Munich AI Factory case files",
     "Mock grid telemetry",
     "Backend adapter normalization",
     "FastAPI endpoints",
     "Next.js operator interface",
     "Copilot explanation layer"
   ],
-  "current_status": "Presentation-ready MVP with realistic mock data and adapter skeletons for deeper engine integration.",
+  "current_status": "Presentation-ready MVP with a unified fictional Munich AI Factory Grid Stress Case, realistic mock data, and adapter skeletons for deeper engine integration.",
   "roadmap": [
     "Connect adapters to live simulation engines",
     "Add real contingency screening jobs",

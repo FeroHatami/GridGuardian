@@ -1,25 +1,25 @@
 {
-  "selected_outage": "Line 17",
+  "selected_outage": "line_17 outage during AI Factory + EV evening peak",
   "top_contingencies": [
-    {"line": "Line 17", "max_loading": 1.73, "risk": "critical", "affected_area": "Western Corridor"},
-    {"line": "Line 9", "max_loading": 1.64, "risk": "critical", "affected_area": "East-West Transfer"},
-    {"line": "Line 1", "max_loading": 1.23, "risk": "warning", "affected_area": "North Intertie"},
-    {"line": "Line 3", "max_loading": 1.22, "risk": "warning", "affected_area": "Southern Load Pocket"},
-    {"line": "Line 19", "max_loading": 1.17, "risk": "watch", "affected_area": "Renewable Export Path"}
+    {"line": "line_17", "max_loading": 1.86, "risk": "critical", "affected_area": "Tucherpark / Munich South corridor"},
+    {"line": "line_10", "max_loading": 1.58, "risk": "critical", "affected_area": "Munich South EV charging corridor"},
+    {"line": "transformer_T3", "max_loading": 1.32, "risk": "warning", "affected_area": "AI Factory connection transformer"},
+    {"line": "feeder_S4", "max_loading": 1.08, "risk": "watch", "affected_area": "EV rollout feeder group"},
+    {"line": "line_9", "max_loading": 1.02, "risk": "watch", "affected_area": "East Ring balancing path"}
   ],
-  "worst_overloaded_line": "Line 10",
-  "before_loading": 1.73,
-  "after_loading": 1.63,
-  "risk_reduction_pct": 5.8,
-  "recommended_action": "Switch Line 9 and prepare 80 MW redispatch from the southern reserve stack",
+  "worst_overloaded_line": "line_17",
+  "before_loading": 1.86,
+  "after_loading": 1.41,
+  "risk_reduction_pct": 24.2,
+  "recommended_action": "Stage 1: switch line_9 and rebalance Tucherpark / Munich South corridor loading",
   "solver_status": "validated_with_dc_power_flow",
   "is_fully_safe": false,
   "safety_status": "risk_reduced_but_not_safe",
-  "stage_two_action": "Redispatch 160 MW from northern reserve, curtail 35 MW flexible EV load, and apply transformer tap correction on the western corridor",
+  "stage_two_action": "Stage 2: shift 30% EV charging after 23:00, defer 10 MW flexible AI training workload, and activate local storage support",
   "stage_two_loading": 0.94,
-  "stage_two_risk_reduction_pct": 45.7,
+  "stage_two_risk_reduction_pct": 49.5,
   "stage_two_solver_status": "validated_with_dc_power_flow",
   "stage_two_is_safe": true,
-  "explanation": "GridGuardian screens N-1 contingencies, ranks dangerous failures, tests corrective actions, and explains the recommendation before the operator acts. The first corrective action reduces overload severity but does not fully restore the grid below safe limits. GridGuardian then prepares a second-stage redispatch, flexible-load curtailment, and tap-correction plan that restores the overloaded corridor below 1.0 loading before operator approval.",
-  "next_operator_action": "Approve the second-stage redispatch, flexible EV load curtailment, and transformer tap correction plan before accepting the operating state."
+  "explanation": "GridGuardian screens the fictional Munich AI Factory Grid Stress Case for IsarGrid Operations GmbH. A line_17 outage during the AI Factory baseload plus EV evening peak drives the corridor to 1.86x loading. Stage 1 switching on line_9 and corridor rebalancing reduces loading to 1.41x, but the case becomes safe only after staged mitigation: smart EV charging, 10 MW AI workload deferral, and local storage support bring loading to 0.94x.",
+  "next_operator_action": "Conditionally approve the connection only if smart charging, 10 MW AI workload flexibility, local storage support, and transformer_T3 margin review remain active constraints."
 }

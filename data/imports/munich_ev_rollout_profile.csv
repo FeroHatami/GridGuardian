@@ -1,0 +1,2 @@
+zone,charger_count,charger_power_kw,utilization_pct,start_hour,end_hour
+Munich South,10000,11,65,18,23

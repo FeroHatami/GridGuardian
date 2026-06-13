@@ -22,7 +22,7 @@ export default function AgentBenchmarkLabPage() {
       .catch((err) => setError(err instanceof Error ? err.message : "Failed to load benchmarks"));
   }, []);
 
-  const best = data?.compared_agents.find((agent) => agent.name === "GridGuardian agent");
+  const best = data?.compared_agents.find((agent) => agent.name.toLowerCase() === "gridguardian agent");
 
   return (
     <PageShell
@@ -60,6 +60,7 @@ export default function AgentBenchmarkLabPage() {
                       <th>Corrections</th>
                       <th>Deviation</th>
                       <th>Reward</th>
+                      <th>Case Result</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-white/10">
@@ -71,6 +72,7 @@ export default function AgentBenchmarkLabPage() {
                         <td>{agent.safety_corrections}</td>
                         <td>{agent.frequency_deviation}</td>
                         <td>{agent.reward}</td>
+                        <td className="max-w-[12rem] text-slate-300">{agent.case_result}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -85,4 +87,3 @@ export default function AgentBenchmarkLabPage() {
     </PageShell>
   );
 }
-

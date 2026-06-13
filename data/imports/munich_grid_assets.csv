@@ -1,0 +1,5 @@
+asset_id,type,zone,capacity_mw,status
+line_17,line,Tucherpark Corridor,120,critical_under_contingency
+line_10,line,Munich South,95,overload_risk
+transformer_T3,transformer,Tucherpark Corridor,85,high_margin_risk
+feeder_S4,feeder,Munich South,42,watch

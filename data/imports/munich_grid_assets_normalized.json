@@ -1,0 +1,14 @@
+{
+  "import_id": "munich_grid_assets",
+  "filename": "munich_grid_assets.csv",
+  "schema": "grid_asset_profile",
+  "scenario_name": "Munich AI Factory Grid Stress Case",
+  "usable_by": ["Night Shift", "GridGuardian Command Center", "GridGuardian GridFM Guardian"],
+  "preview_rows": [
+    {"asset_id": "line_17", "type": "line", "zone": "Tucherpark Corridor", "capacity_mw": "120", "status": "critical_under_contingency"},
+    {"asset_id": "line_10", "type": "line", "zone": "Munich South", "capacity_mw": "95", "status": "overload_risk"},
+    {"asset_id": "transformer_T3", "type": "transformer", "zone": "Tucherpark Corridor", "capacity_mw": "85", "status": "high_margin_risk"}
+  ],
+  "created_at": "2026-06-13T00:00:00+00:00",
+  "summary": "4 rows normalized as watched Munich corridor assets."
+}

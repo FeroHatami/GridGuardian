@@ -1,17 +1,17 @@
 {
   "questions": [
+    "Can IsarGrid approve the AI Factory connection?",
+    "What is the combined AI Factory + EV load?",
+    "What happens if line_17 fails?",
+    "Which flexible actions make the case safe?",
+    "What did Night Shift do overnight?",
+    "What did the foundation engine predict?",
     "What is the most dangerous contingency?",
     "Why is the grid unstable?",
-    "What action is recommended?",
     "Is the grid safe after the action?",
-    "What should the operator do next?",
-    "What did the foundation engine predict?",
     "Which agents are underperforming?",
     "What does the safety layer do?",
-    "What happens if we add 10,000 EV chargers?",
-    "What did Night Shift do overnight?",
     "Which imported data is being used?",
-    "Did autonomous agents prevent any overload?",
     "Should the EV scenario be sent to N-1 Guardian?"
   ]
 }

@@ -5,15 +5,17 @@ import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxi
 import type { BenchmarkReport } from "@/lib/types";
 
 export function BenchmarkChart({ data }: { data: BenchmarkReport["compared_agents"] }) {
+  const labels: Record<string, string> = {
+    "do-nothing agent": "None",
+    "rule-based agent": "Rules",
+    "safety-corrected agent": "Safety",
+    "gridguardian agent": "GridGuardian",
+    "benchmark baseline": "Baseline"
+  };
+
   const chartData = data.map((agent) => ({
     ...agent,
-    shortName:
-      agent.name === "Do-nothing agent" ? "Do nothing" :
-      agent.name === "Rule-based agent" ? "Rules" :
-      agent.name === "Safety-corrected agent" ? "Safety" :
-      agent.name === "GridGuardian agent" ? "GridGuardian" :
-      agent.name === "Benchmark baseline" ? "Benchmark" :
-      agent.name
+    shortName: labels[agent.name.toLowerCase()] ?? agent.name
   }));
 
   return (
@@ -23,7 +25,7 @@ export function BenchmarkChart({ data }: { data: BenchmarkReport["compared_agent
         <div className="tiny-label">Higher is better</div>
       </div>
       <ResponsiveContainer width="100%" height="78%">
-        <BarChart data={chartData} margin={{ top: 8, right: 12, bottom: 12, left: 0 }}>
+        <BarChart data={chartData} margin={{ top: 8, right: 12, bottom: 0, left: 0 }}>
           <CartesianGrid stroke="#26313a" vertical={false} />
           <XAxis
             dataKey="shortName"
@@ -32,7 +34,7 @@ export function BenchmarkChart({ data }: { data: BenchmarkReport["compared_agent
             tickLine={false}
             axisLine={false}
             interval={0}
-            height={48}
+            height={34}
           />
           <YAxis stroke="#6f818b" tickLine={false} axisLine={false} />
           <Tooltip

@@ -12,67 +12,115 @@ class GridGuardianNightShiftEngine:
         ensure_dir(NIGHT_SHIFT_DIR)
 
     def start_shift(self, import_id: str | None = None, step_minutes: int = 60) -> dict[str, Any]:
-        hours = ["22:00", "23:00", "00:00", "01:00", "02:00", "03:00", "04:00", "05:00", "06:00"]
-        base_risks = [42, 54, 66, 61, 49, 43, 38, 45, 52]
-        frequencies = [50.0, 49.96, 49.91, 49.93, 49.98, 50.01, 50.02, 49.97, 49.95]
-        agents = [
-            "North Zone Agent",
-            "South Zone Agent",
-            "West Zone Agent",
-            "Renewable Balancing Agent",
-            "Industrial Load Agent",
-            "GridGuardian Safety Layer",
+        timeline = [
+            {
+                "time": "22:00",
+                "agent": "GridGuardian Night Shift",
+                "event": "Night Shift starts with AI Factory + EV case loaded",
+                "risk": "high",
+                "risk_score": 78,
+                "frequency_hz": 49.92,
+                "action": "Loaded Munich AI Factory Grid Stress Case for autonomous supervision",
+                "result": "High-risk connection case under validation",
+                "operator_note": "Keep Decision Support Mode active for the overnight test window.",
+            },
+            {
+                "time": "22:15",
+                "agent": "EV Charging Agent",
+                "event": "EV Charging Agent detects tail-load above forecast",
+                "risk": "high",
+                "risk_score": 81,
+                "frequency_hz": 49.91,
+                "action": "Flagged EV charging tail after the 18:00-23:00 rollout window",
+                "result": "line_17 and transformer_T3 remain above watch threshold",
+                "operator_note": "Prepare smart-charging constraint before conditional approval.",
+            },
+            {
+                "time": "22:30",
+                "agent": "AI Factory Load Agent",
+                "event": "AI Factory Load Agent identifies 10 MW flexible training workload",
+                "risk": "high",
+                "risk_score": 79,
+                "frequency_hz": 49.92,
+                "action": "Marked 10 MW AI training load as deferrable",
+                "result": "Flexible load available for staged mitigation",
+                "operator_note": "AI workload flexibility is required for the safe plan.",
+            },
+            {
+                "time": "23:00",
+                "agent": "GridGuardian Safety Layer",
+                "event": "Safety layer triggers N-1 check for line_17",
+                "risk": "high",
+                "risk_score": 83,
+                "frequency_hz": 49.9,
+                "action": "Routed line_17 outage during AI Factory + EV evening peak to N-1 Guardian",
+                "result": "Unmanaged contingency reaches 1.86x loading",
+                "operator_note": "Do not approve the connection without staged mitigation.",
+            },
+            {
+                "time": "23:15",
+                "agent": "EV Charging Agent",
+                "event": "30% EV charging shifted after 23:00",
+                "risk": "elevated",
+                "risk_score": 63,
+                "frequency_hz": 49.95,
+                "action": "Applied smart-charging shift to the Munich South rollout",
+                "result": "Corridor loading reduced toward the 1.24x smart-charging case",
+                "operator_note": "Keep transformer_T3 margin review open.",
+            },
+            {
+                "time": "00:30",
+                "agent": "Storage Coordination Agent",
+                "event": "Storage Coordination Agent stabilizes frequency",
+                "risk": "elevated",
+                "risk_score": 55,
+                "frequency_hz": 49.99,
+                "action": "Activated local storage support for the Tucherpark / Munich South corridor",
+                "result": "Frequency returned near the 50 Hz target",
+                "operator_note": "Storage support remains part of the conditional approval package.",
+            },
+            {
+                "time": "02:00",
+                "agent": "AI Factory Load Agent",
+                "event": "AI workload deferral reduces corridor stress",
+                "risk": "watch",
+                "risk_score": 42,
+                "frequency_hz": 50.01,
+                "action": "Deferred 10 MW flexible AI training workload",
+                "result": "Staged safe plan reaches 0.94x loading",
+                "operator_note": "Connection is acceptable only while flexibility constraints remain active.",
+            },
+            {
+                "time": "05:30",
+                "agent": "GridGuardian Night Shift",
+                "event": "Morning report generated",
+                "risk": "watch",
+                "risk_score": 39,
+                "frequency_hz": 50.0,
+                "action": "Prepared morning handoff for operator review",
+                "result": "Risk reduced from high to watch",
+                "operator_note": "Approve only with smart charging, AI workload flexibility, and transformer_T3 margin review.",
+            },
         ]
 
-        timeline = []
-        decisions = []
-        interventions = []
-        for idx, time in enumerate(hours):
-            risk_value = base_risks[idx]
-            risk = "elevated" if risk_value >= 60 else "watch" if risk_value >= 45 else "stable"
-            agent = agents[idx % len(agents)]
-            if time == "23:00":
-                event = "EV load ramp detected"
-                action = "Triggered N-1 Guardian scan"
-                result = "Line 17 risk increased"
-                operator_note = "Monitor transformer margin and prepare redispatch."
-            elif risk == "elevated":
-                event = "Line loading risk increased"
-                action = "Prepared corrective recommendation"
-                result = "Redispatch option queued"
-                operator_note = "Keep Decision Support Mode active."
-            else:
-                event = "Autonomous supervision step completed"
-                action = "Balanced local reserve and monitored frequency"
-                result = "No operator approval required"
-                operator_note = "Continue monitoring overnight trend."
-
-            item = {
-                "time": time,
-                "agent": agent,
-                "event": event,
-                "risk": risk,
-                "risk_score": risk_value,
-                "frequency_hz": frequencies[idx],
-                "action": action,
-                "result": result,
-                "operator_note": operator_note,
+        decisions = [
+            {"time": item["time"], "agent": item["agent"], "decision": item["action"], "result": item["result"]}
+            for item in timeline
+        ]
+        interventions = [
+            {
+                "time": item["time"],
+                "agent": item["agent"],
+                "intervention": item["action"],
+                "risk": item["risk"],
             }
-            timeline.append(item)
-            decisions.append({"time": time, "agent": agent, "decision": action, "result": result})
-            if risk == "elevated" or "Safety" in agent:
-                interventions.append(
-                    {
-                        "time": time,
-                        "agent": agent,
-                        "intervention": "Safety correction applied before recommendation was trusted.",
-                        "risk": risk,
-                    }
-                )
+            for item in timeline
+            if item["risk"] in {"high", "elevated"} or "Safety" in item["agent"]
+        ]
 
         report = {
             "status": "completed",
-            "mode_label": "Autonomous simulation mode for overnight grid supervision.",
+            "mode_label": "Autonomous supervision for the fictional Munich AI Factory + EV connection test.",
             "shift_window": "22:00-06:00",
             "started_at": utc_now(),
             "completed_at": utc_now(),
@@ -84,10 +132,8 @@ class GridGuardianNightShiftEngine:
             "agent_decisions": decisions,
             "safety_interventions": interventions,
             "morning_report": (
-                "Night Shift completed the 22:00-06:00 simulation. Autonomous agents detected "
-                "the EV load ramp, triggered an N-1 scan when risk increased, applied safety "
-                "corrections, and left a morning handoff recommending transformer-margin review "
-                "and redispatch preparation before approving higher EV charging load."
+                "Grid risk reduced from high to watch. Conditional connection remains acceptable "
+                "only with smart charging, AI workload flexibility, and transformer_T3 margin review."
             ),
         }
         write_json(LATEST_REPORT_PATH, report)

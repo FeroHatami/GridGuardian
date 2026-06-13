@@ -40,6 +40,7 @@ input {
 }
 
 .panel {
+  min-width: 0;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(16, 21, 26, 0.84);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.24);
@@ -51,10 +52,13 @@ input {
   gap: 1rem;
 }
 
+.grid-page > * {
+  min-width: 0;
+}
+
 .tiny-label {
   font-size: 0.68rem;
   letter-spacing: 0;
   text-transform: uppercase;
   color: #9fb3bd;
 }
-

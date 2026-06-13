@@ -8,9 +8,9 @@ export function GridMap() {
       <div className="grid gap-3 sm:grid-cols-2">
         {[
           ["North Intertie", "watch", "Balancing import transfer"],
-          ["Western Corridor", "stressed", "Line 17 contingency path"],
+          ["Tucherpark Corridor", "stressed", "line_17 contingency path"],
           ["East Ring", "stable", "Renewable transfer reserve"],
-          ["Southern Load Pocket", "corrected", "Battery support active"]
+          ["Munich South EV Corridor", "corrected", "Smart charging and storage support active"]
         ].map(([name, status, detail]) => (
           <div key={name} className="rounded-md border border-white/10 bg-white/[0.03] p-3">
             <div className="flex items-center justify-between gap-3">
@@ -24,4 +24,3 @@ export function GridMap() {
     </div>
   );
 }
-

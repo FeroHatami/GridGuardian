@@ -12,11 +12,35 @@ import { StatusBadge } from "@/components/ui/StatusBadge";
 import { GridGuardianApi } from "@/lib/api";
 import type { DataImportItem, DataImportRegistry, DataImportResult } from "@/lib/types";
 
-const sampleCsv = `timestamp,zone,load_mw
-2026-06-13T18:00:00,South Zone,1180
-2026-06-13T19:00:00,South Zone,1265`;
+const sampleFiles = [
+  {
+    name: "munich_ai_factory_load_profile.csv",
+    preview: `timestamp,site,load_mw,flexible_mw
+2026-06-13 18:00,Tucherpark AI Factory,42,10
+2026-06-13 19:00,Tucherpark AI Factory,44,11
+2026-06-13 20:00,Tucherpark AI Factory,46,12`
+  },
+  {
+    name: "munich_ev_rollout_profile.csv",
+    preview: `zone,charger_count,charger_power_kw,utilization_pct,start_hour,end_hour
+Munich South,10000,11,65,18,23`
+  },
+  {
+    name: "munich_generation_profile.csv",
+    preview: `timestamp,source,generation_mw
+2026-06-13 19:00,Solar,110
+2026-06-13 19:00,Wind,642`
+  },
+  {
+    name: "munich_grid_assets.csv",
+    preview: `asset_id,type,zone,capacity_mw,status
+transformer_T3,transformer,Tucherpark Corridor,85,high_margin_risk
+feeder_S4,feeder,Munich South,42,watch`
+  }
+];
 
 const schemas = [
+  "timestamp,site,load_mw,flexible_mw",
   "timestamp,zone,load_mw",
   "timestamp,source,generation_mw",
   "zone,charger_count,charger_power_kw,utilization_pct,start_hour,end_hour",
@@ -60,7 +84,7 @@ export default function DataImportPage() {
     <PageShell
       eyebrow="GridGuardian Data Import Center"
       title="Bring operator data into simulation-ready scenarios"
-      description="Upload CSV or JSON profiles, validate supported schemas, and register normalized scenarios for Night Shift and EV Simulator workflows."
+      description="Upload or inspect the fictional Munich AI Factory and EV rollout planning files, then register normalized scenarios for Night Shift, GridFM, EV Simulator, and N-1 workflows."
     >
       <div className="grid-page">
         <section className="grid gap-4 lg:grid-cols-[1fr_1fr]">
@@ -74,11 +98,16 @@ export default function DataImportPage() {
               Choose CSV or JSON for GridGuardian validation
             </label>
             <p className="mt-4 text-sm leading-6 text-slate-400">
-              No file ready? Use this sample load profile:
+              Built-in Munich case sample files:
             </p>
-            <pre className="mt-3 overflow-x-auto rounded-md border border-white/10 bg-black/40 p-3 text-xs text-slate-300">
-              {sampleCsv}
-            </pre>
+            <div className="mt-3 grid gap-3">
+              {sampleFiles.map((file) => (
+                <div key={file.name} className="rounded-md border border-white/10 bg-black/30 p-3">
+                  <div className="mb-2 text-xs font-semibold text-cyan">{file.name}</div>
+                  <pre className="overflow-x-auto text-xs text-slate-300">{file.preview}</pre>
+                </div>
+              ))}
+            </div>
           </article>
 
           <article className="panel rounded-lg p-5">

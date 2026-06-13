@@ -15,6 +15,11 @@
   "solver_status": "validated_with_dc_power_flow",
   "is_fully_safe": false,
   "safety_status": "risk_reduced_but_not_safe",
-  "explanation": "GridGuardian screens N-1 contingencies, ranks dangerous failures, tests corrective actions, and explains the recommendation before the operator acts. The first corrective action reduces overload severity but does not fully restore the grid below safe limits. Further redispatch, curtailment, or multi-step optimization is required.",
-  "next_operator_action": "Approve a second-stage redispatch study and prepare flexible load curtailment if Line 10 remains above 1.0 loading."
+  "stage_two_action": "Redispatch 160 MW from northern reserve, curtail 35 MW flexible EV load, and apply transformer tap correction on the western corridor",
+  "stage_two_loading": 0.94,
+  "stage_two_risk_reduction_pct": 45.7,
+  "stage_two_solver_status": "validated_with_dc_power_flow",
+  "stage_two_is_safe": true,
+  "explanation": "GridGuardian screens N-1 contingencies, ranks dangerous failures, tests corrective actions, and explains the recommendation before the operator acts. The first corrective action reduces overload severity but does not fully restore the grid below safe limits. GridGuardian then prepares a second-stage redispatch, flexible-load curtailment, and tap-correction plan that restores the overloaded corridor below 1.0 loading before operator approval.",
+  "next_operator_action": "Approve the second-stage redispatch, flexible EV load curtailment, and transformer tap correction plan before accepting the operating state."
 }

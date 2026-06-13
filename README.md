@@ -22,6 +22,9 @@ GridGuardian adds a foundation-model assisted workflow for fast what-if screenin
 - GridGuardian N-1 Guardian
 - GridGuardian Corrective Engine
 - GridGuardian GridFM Guardian
+- GridGuardian EV Scenario Simulator
+- GridGuardian Night Shift
+- GridGuardian Data Import Center
 - GridGuardian Operator Copilot
 - GridGuardian Agent Benchmark Lab
 - GridGuardian Physics Engine
@@ -94,7 +97,10 @@ NEXT_PUBLIC_API_URL=http://localhost:8000
 5. Open GridGuardian N-1 Guardian and show the Line 17 outage, Line 10 overload, corrective action, and solver validation.
 6. Point out the honest warning: risk is reduced, but the grid is not fully safe.
 7. Open GridGuardian Operator Copilot and ask: "Is the grid safe after the action?"
-8. Finish with Agent Benchmark Lab to show evaluation before trust.
+8. Open EV Scenario Simulator and run a high-charger what-if case.
+9. Open Night Shift and start the overnight autonomous supervision simulation.
+10. Open Data Import Center and show that CSV/JSON scenarios can be validated and registered.
+11. Finish with Agent Benchmark Lab to show evaluation before trust.
 
 ## Screenshots
 
@@ -103,6 +109,9 @@ Add final screenshots after the local demo is running:
 - Command Center
 - N-1 Guardian
 - GridFM Guardian
+- EV Scenario Simulator
+- Night Shift
+- Data Import Center
 - Operator Copilot
 - Agent Benchmark Lab
 - Architecture
@@ -114,4 +123,3 @@ Add final screenshots after the local demo is running:
 - [docs/ROADMAP.md](docs/ROADMAP.md)
 - [docs/CREDITS.md](docs/CREDITS.md)
 - [docs/LICENSES.md](docs/LICENSES.md)
-

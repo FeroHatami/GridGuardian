@@ -1,6 +1,16 @@
 {
   "imports": [
     {
+      "import_id": "import_34458624e2",
+      "filename": "submission_load_profile.csv",
+      "schema": "load_profile",
+      "status": "valid",
+      "row_count": 2,
+      "created_at": "2026-06-13T11:19:17.791470+00:00",
+      "saved_path": "imports/import_34458624e2_submission_load_profile.csv",
+      "normalized_path": "imports/import_34458624e2_normalized.json"
+    },
+    {
       "import_id": "import_1c71e85dac",
       "filename": "load_profile.csv",
       "schema": "load_profile",

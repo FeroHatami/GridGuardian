@@ -41,6 +41,9 @@ Telemetry and scenario context
 - GridGuardian N-1 Guardian: contingency ranking and corrective action story.
 - GridGuardian Corrective Engine: before/after action comparison.
 - GridGuardian GridFM Guardian: fast scenario screening and validation comparison.
+- GridGuardian EV Scenario Simulator: charger adoption what-if simulation and N-1 handoff.
+- GridGuardian Night Shift: autonomous overnight supervision simulation and morning handoff.
+- GridGuardian Data Import Center: CSV/JSON validation and normalized scenario registration.
 - GridGuardian Operator Copilot: grounded operator explanations.
 - GridGuardian Agent Benchmark Lab: agent evaluation and baseline comparison.
 - GridGuardian Physics Engine: loading classification and validation boundary.
@@ -52,6 +55,17 @@ Telemetry and scenario context
 - `GET /api/command-center`
 - `GET /api/n1-guardian`
 - `GET /api/gridfm-guardian`
+- `POST /api/ev-simulator/run`
+- `GET /api/ev-simulator/scenarios`
+- `GET /api/ev-simulator/result/{result_id}`
+- `POST /api/night-shift/start`
+- `GET /api/night-shift/status`
+- `GET /api/night-shift/events`
+- `GET /api/night-shift/report`
+- `POST /api/data/import`
+- `GET /api/data/imports`
+- `GET /api/data/imports/{import_id}`
+- `POST /api/data/validate`
 - `GET /api/copilot/examples`
 - `POST /api/copilot/ask`
 - `GET /api/benchmarks`
@@ -79,4 +93,3 @@ Future versions should replace mock adapters with:
 - foundation model inference
 - solver-backed validation jobs
 - audit logs and operator approval workflows
-

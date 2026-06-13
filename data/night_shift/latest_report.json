@@ -2,9 +2,9 @@
   "status": "completed",
   "mode_label": "Autonomous simulation mode for overnight grid supervision.",
   "shift_window": "22:00-06:00",
-  "started_at": "2026-06-13T10:39:53.922657+00:00",
-  "completed_at": "2026-06-13T10:39:53.922668+00:00",
-  "import_id": null,
+  "started_at": "2026-06-13T11:19:17.796478+00:00",
+  "completed_at": "2026-06-13T11:19:17.796486+00:00",
+  "import_id": "import_34458624e2",
   "step_minutes": 60,
   "timeline": [
     {

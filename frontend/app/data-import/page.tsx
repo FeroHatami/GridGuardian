@@ -29,6 +29,7 @@ export default function DataImportPage() {
   const [selected, setSelected] = useState<DataImportItem | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [simulationMessage, setSimulationMessage] = useState("");
 
   function refresh() {
     GridGuardianApi.dataImports()
@@ -46,6 +47,7 @@ export default function DataImportPage() {
     try {
       const imported = await GridGuardianApi.importData(file);
       setResult(imported);
+      setSimulationMessage(`${imported.normalized.filename} is normalized and ready for simulation workflows.`);
       refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Upload failed");
@@ -114,7 +116,10 @@ export default function DataImportPage() {
                 <button
                   key={item.import_id}
                   className="w-full rounded-md border border-white/10 bg-white/[0.03] p-3 text-left transition hover:border-cyan/40"
-                  onClick={() => setSelected(item)}
+                  onClick={() => {
+                    setSelected(item);
+                    setSimulationMessage(`${item.filename} selected for GridGuardian simulation workflows.`);
+                  }}
                   type="button"
                 >
                   <div className="flex items-center justify-between gap-3">
@@ -133,13 +138,30 @@ export default function DataImportPage() {
                 <div className="font-semibold text-white">Normalized Preview</div>
                 <div className="tiny-label">Latest upload or selected import</div>
               </div>
-              <button className="rounded-md border border-green/40 bg-green/10 px-3 py-2 text-xs font-semibold text-green" type="button">
+              <button
+                className="rounded-md border border-green/40 bg-green/10 px-3 py-2 text-xs font-semibold text-green transition disabled:cursor-not-allowed disabled:opacity-50"
+                disabled={!result && !selected}
+                onClick={() => {
+                  const activeName = result?.normalized.filename ?? selected?.filename;
+                  setSimulationMessage(
+                    activeName
+                      ? `${activeName} is active for Night Shift, GridFM screening, and simulation workflows.`
+                      : "Upload or select an import before using it in simulation."
+                  );
+                }}
+                type="button"
+              >
                 Use in Simulation
               </button>
             </div>
             <pre className="max-h-[340px] overflow-auto rounded-md border border-white/10 bg-black/40 p-3 text-xs text-slate-300">
               {JSON.stringify(result?.normalized ?? selected ?? { message: "Upload or select an import to preview normalized data." }, null, 2)}
             </pre>
+            {simulationMessage && (
+              <div className="mt-3 rounded-md border border-green/30 bg-green/10 p-3 text-sm text-slate-200">
+                {simulationMessage}
+              </div>
+            )}
           </div>
         </section>
 
@@ -148,4 +170,3 @@ export default function DataImportPage() {
     </PageShell>
   );
 }
-

@@ -55,6 +55,11 @@ export interface N1Report {
   solver_status: string;
   is_fully_safe: boolean;
   safety_status: string;
+  stage_two_action?: string;
+  stage_two_loading?: number;
+  stage_two_risk_reduction_pct?: number;
+  stage_two_solver_status?: string;
+  stage_two_is_safe?: boolean;
   explanation: string;
   next_operator_action: string;
   corrective_action?: {

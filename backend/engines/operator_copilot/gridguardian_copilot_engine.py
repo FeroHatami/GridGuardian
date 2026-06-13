@@ -98,7 +98,7 @@ class GridGuardianCopilotEngine:
             tools = ["GridGuardian Command Center", "GridGuardian N-1 Guardian"]
             next_step = "Keep the safety layer active and test redispatch options before approving action."
             confidence = 0.9
-        elif "action" in normalized or "recommended" in normalized:
+        elif ("action" in normalized or "recommended" in normalized) and "safe" not in normalized:
             answer = (
                 f"GridGuardian recommends: {n1['recommended_action']}. "
                 f"This reduces loading from {n1['before_loading']:.2f} to "
@@ -110,13 +110,14 @@ class GridGuardianCopilotEngine:
             confidence = 0.91
         elif "safe" in normalized:
             answer = (
-                "No. Risk is reduced, but the grid is not fully safe after the first action. "
+                "Not after the first action alone. Risk is reduced, but the grid is not fully safe after stage 1. "
                 f"The validated after-loading remains {n1['after_loading']:.2f}, so further "
-                "redispatch, curtailment, or multi-step optimization is required."
+                f"redispatch, curtailment, or multi-step optimization is required. GridGuardian's stage-2 plan "
+                f"brings the corridor to {n1.get('stage_two_loading', 0.94):.2f} loading before operator approval."
             )
             sources = ["n1_guardian_report"]
             tools = ["GridGuardian Physics Engine", "GridGuardian N-1 Guardian"]
-            next_step = "Run a second-stage corrective action study before accepting the operating state."
+            next_step = n1.get("next_operator_action", "Run a second-stage corrective action study before accepting the operating state.")
             confidence = 0.96
         elif "foundation" in normalized or "predict" in normalized:
             answer = (

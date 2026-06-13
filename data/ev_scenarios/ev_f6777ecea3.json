@@ -183,5 +183,5 @@
     "reason": "EV charging pushes corridor loading above threshold"
   },
   "operator_report": "South Zone adds 7150.0 MW of charging demand. Peak loading moves from 0.91 to 44.08. Run GridGuardian N-1 Guardian before approval.",
-  "created_at": "2026-06-13T10:39:20.412286+00:00"
+  "created_at": "2026-06-13T10:49:31.000977+00:00"
 }

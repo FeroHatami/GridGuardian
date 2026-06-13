@@ -70,10 +70,18 @@ export default function N1GuardianPage() {
             </div>
           </section>
 
-          <section className="grid gap-4 xl:grid-cols-3">
+          <section className="grid gap-4 xl:grid-cols-4">
             <RiskCard title="Recommended Corrective Action" status="warning" value="Stage 1" description={data.recommended_action} />
             <RiskCard title="Risk Reduction" status={data.is_fully_safe ? "stable" : "warning"} value={`${data.risk_reduction_pct}%`} description="First-step reduction in maximum loading" />
             <RiskCard title="Solver Status" status="corrected" value="Validated" description={data.solver_status.replaceAll("_", " ")} />
+            {data.stage_two_action && (
+              <RiskCard
+                title="Stage 2 Safe Plan"
+                status={data.stage_two_is_safe ? "corrected" : "warning"}
+                value={data.stage_two_loading ? loading(data.stage_two_loading) : "Queued"}
+                description={data.stage_two_action}
+              />
+            )}
           </section>
 
           <section className="grid gap-4 xl:grid-cols-[1fr_1fr]">
@@ -91,4 +99,3 @@ export default function N1GuardianPage() {
     </PageShell>
   );
 }
-

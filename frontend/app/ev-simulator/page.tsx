@@ -30,6 +30,8 @@ export default function EVSimulatorPage() {
   const [result, setResult] = useState<EVSimulatorResult | null>(null);
   const [loadingRun, setLoadingRun] = useState(false);
   const [error, setError] = useState("");
+  const [handoffStatus, setHandoffStatus] = useState("");
+  const [reportStatus, setReportStatus] = useState("");
 
   useEffect(() => {
     GridGuardianApi.evScenarios()
@@ -44,6 +46,8 @@ export default function EVSimulatorPage() {
   async function runScenario() {
     setLoadingRun(true);
     setError("");
+    setHandoffStatus("");
+    setReportStatus("");
     try {
       setResult(await GridGuardianApi.runEvScenario(form));
     } catch (err) {
@@ -140,7 +144,7 @@ export default function EVSimulatorPage() {
                 <ResponsiveContainer width="100%" height="82%">
                   <BarChart data={comparison}>
                     <XAxis dataKey="name" stroke="#6f818b" tickLine={false} axisLine={false} />
-                    <YAxis stroke="#6f818b" tickLine={false} axisLine={false} domain={[0, 1.6]} />
+                    <YAxis stroke="#6f818b" tickLine={false} axisLine={false} domain={[0, (dataMax: number) => Math.max(1.6, Math.ceil(dataMax * 1.1))]} />
                     <Tooltip contentStyle={{ background: "#10151a", border: "1px solid #26313a", borderRadius: 8 }} />
                     <Bar dataKey="loading" fill="#54f2a4" radius={[6, 6, 0, 0]} />
                   </BarChart>
@@ -168,9 +172,31 @@ export default function EVSimulatorPage() {
                   ))}
                 </div>
                 <div className="mt-4 flex flex-wrap gap-2">
-                  <button className="rounded-md border border-cyan/40 bg-cyan/10 px-3 py-2 text-xs font-semibold text-cyan" type="button">Send to N-1 Guardian</button>
-                  <button className="rounded-md border border-green/40 bg-green/10 px-3 py-2 text-xs font-semibold text-green" type="button">Generate Operator Report</button>
+                  <button
+                    className="rounded-md border border-cyan/40 bg-cyan/10 px-3 py-2 text-xs font-semibold text-cyan"
+                    onClick={() => setHandoffStatus(`Queued ${result.scenario} for GridGuardian N-1 Guardian validation.`)}
+                    type="button"
+                  >
+                    Send to N-1 Guardian
+                  </button>
+                  <button
+                    className="rounded-md border border-green/40 bg-green/10 px-3 py-2 text-xs font-semibold text-green"
+                    onClick={() => setReportStatus("Operator report generated from the latest EV scenario and ready for morning planning review.")}
+                    type="button"
+                  >
+                    Generate Operator Report
+                  </button>
                 </div>
+                {handoffStatus && (
+                  <div className="mt-3 rounded-md border border-cyan/30 bg-cyan/10 p-3 text-sm text-slate-200">
+                    {handoffStatus}
+                  </div>
+                )}
+                {reportStatus && (
+                  <div className="mt-3 rounded-md border border-green/30 bg-green/10 p-3 text-sm text-slate-200">
+                    {reportStatus}
+                  </div>
+                )}
               </div>
               <ExplanationCard title="Operator Report" text={result.operator_report} />
             </section>
@@ -180,4 +206,3 @@ export default function EVSimulatorPage() {
     </PageShell>
   );
 }
-

@@ -1,0 +1,77 @@
+{
+  "modules": [
+    {
+      "name": "GridGuardian Command Center",
+      "status": "MVP ready",
+      "description": "Unified operator dashboard for grid health, frequency, regional agents, safety corrections, and live risk."
+    },
+    {
+      "name": "GridGuardian N-1 Guardian",
+      "status": "MVP ready",
+      "description": "Ranks dangerous single-line contingencies and explains corrective action results."
+    },
+    {
+      "name": "GridGuardian Corrective Engine",
+      "status": "MVP adapter",
+      "description": "Compares before and after loading and classifies whether an action improved safety."
+    },
+    {
+      "name": "GridGuardian GridFM Guardian",
+      "status": "MVP ready",
+      "description": "Shows foundation-model assisted scenario screening and solver validation."
+    },
+    {
+      "name": "GridGuardian Operator Copilot",
+      "status": "MVP ready",
+      "description": "Answers operator questions from validated reports and recommends next actions."
+    },
+    {
+      "name": "GridGuardian Agent Benchmark Lab",
+      "status": "MVP ready",
+      "description": "Compares agents against baseline strategies before recommendations are trusted."
+    },
+    {
+      "name": "GridGuardian Physics Engine",
+      "status": "MVP adapter",
+      "description": "Classifies loading results and reserves critical decisions for solver validation."
+    }
+  ],
+  "challenge_a_workflow": [
+    "Monitor regional agents and grid stress",
+    "Screen N-1 contingencies",
+    "Rank dangerous failures",
+    "Recommend corrective action",
+    "Validate with physics",
+    "Explain to the operator"
+  ],
+  "challenge_b_workflow": [
+    "Generate high-load what-if scenario",
+    "Run foundation-model assisted screening",
+    "Predict risk and overloaded assets",
+    "Route high-risk cases to N-1 Guardian",
+    "Validate critical results with solver"
+  ],
+  "combined_workflow": [
+    "GridFM Guardian rapidly screens many possible scenarios",
+    "N-1 Guardian identifies dangerous contingencies",
+    "Corrective Engine proposes operator actions",
+    "Physics Engine validates critical results",
+    "Operator Copilot explains the result",
+    "Human operator remains in control"
+  ],
+  "data_flow": [
+    "Mock grid telemetry",
+    "Backend adapter normalization",
+    "FastAPI endpoints",
+    "Next.js operator interface",
+    "Copilot explanation layer"
+  ],
+  "current_status": "Presentation-ready MVP with realistic mock data and adapter skeletons for deeper engine integration.",
+  "roadmap": [
+    "Connect adapters to live simulation engines",
+    "Add real contingency screening jobs",
+    "Integrate foundation model inference",
+    "Add operator approval workflows",
+    "Connect real grid telemetry and audit logs"
+  ]
+}

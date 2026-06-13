@@ -1,0 +1,187 @@
+{
+  "result_id": "ev_f6777ecea3",
+  "scenario": "10,000 chargers in South Zone",
+  "zone": "South Zone",
+  "inputs": {
+    "zone": "South Zone",
+    "charger_count": 10000,
+    "charger_power_kw": 11.0,
+    "utilization_pct": 65.0,
+    "start_hour": 18,
+    "end_hour": 22,
+    "smart_charging_enabled": true,
+    "v2g_enabled": false
+  },
+  "added_load_mw": 7150.0,
+  "smart_shifted_load_mw": 2288.0,
+  "v2g_support_mw": 0.0,
+  "peak_hour": "19:00",
+  "peak_load_mw": 10062.0,
+  "predicted_risk": "critical",
+  "predicted_overloaded_lines": [
+    "Line 17",
+    "Line 10"
+  ],
+  "max_loading_before": 0.91,
+  "max_loading_after": 44.08,
+  "transformer_risk": "elevated",
+  "frequency_impact_hz": -5.147,
+  "forecast": [
+    {
+      "hour": "00:00",
+      "baseline_load_mw": 3120,
+      "ev_load_mw": 0.0,
+      "total_load_mw": 3120.0
+    },
+    {
+      "hour": "01:00",
+      "baseline_load_mw": 3010,
+      "ev_load_mw": 0.0,
+      "total_load_mw": 3010.0
+    },
+    {
+      "hour": "02:00",
+      "baseline_load_mw": 2920,
+      "ev_load_mw": 0.0,
+      "total_load_mw": 2920.0
+    },
+    {
+      "hour": "03:00",
+      "baseline_load_mw": 2850,
+      "ev_load_mw": 0.0,
+      "total_load_mw": 2850.0
+    },
+    {
+      "hour": "04:00",
+      "baseline_load_mw": 2810,
+      "ev_load_mw": 0.0,
+      "total_load_mw": 2810.0
+    },
+    {
+      "hour": "05:00",
+      "baseline_load_mw": 2890,
+      "ev_load_mw": 0.0,
+      "total_load_mw": 2890.0
+    },
+    {
+      "hour": "06:00",
+      "baseline_load_mw": 3120,
+      "ev_load_mw": 0.0,
+      "total_load_mw": 3120.0
+    },
+    {
+      "hour": "07:00",
+      "baseline_load_mw": 3480,
+      "ev_load_mw": 0.0,
+      "total_load_mw": 3480.0
+    },
+    {
+      "hour": "08:00",
+      "baseline_load_mw": 3920,
+      "ev_load_mw": 0.0,
+      "total_load_mw": 3920.0
+    },
+    {
+      "hour": "09:00",
+      "baseline_load_mw": 4210,
+      "ev_load_mw": 0.0,
+      "total_load_mw": 4210.0
+    },
+    {
+      "hour": "10:00",
+      "baseline_load_mw": 4380,
+      "ev_load_mw": 0.0,
+      "total_load_mw": 4380.0
+    },
+    {
+      "hour": "11:00",
+      "baseline_load_mw": 4460,
+      "ev_load_mw": 0.0,
+      "total_load_mw": 4460.0
+    },
+    {
+      "hour": "12:00",
+      "baseline_load_mw": 4520,
+      "ev_load_mw": 0.0,
+      "total_load_mw": 4520.0
+    },
+    {
+      "hour": "13:00",
+      "baseline_load_mw": 4580,
+      "ev_load_mw": 0.0,
+      "total_load_mw": 4580.0
+    },
+    {
+      "hour": "14:00",
+      "baseline_load_mw": 4630,
+      "ev_load_mw": 0.0,
+      "total_load_mw": 4630.0
+    },
+    {
+      "hour": "15:00",
+      "baseline_load_mw": 4710,
+      "ev_load_mw": 0.0,
+      "total_load_mw": 4710.0
+    },
+    {
+      "hour": "16:00",
+      "baseline_load_mw": 4860,
+      "ev_load_mw": 0.0,
+      "total_load_mw": 4860.0
+    },
+    {
+      "hour": "17:00",
+      "baseline_load_mw": 5020,
+      "ev_load_mw": 0.0,
+      "total_load_mw": 5020.0
+    },
+    {
+      "hour": "18:00",
+      "baseline_load_mw": 5140,
+      "ev_load_mw": 4862.0,
+      "total_load_mw": 10002.0
+    },
+    {
+      "hour": "19:00",
+      "baseline_load_mw": 5200,
+      "ev_load_mw": 4862.0,
+      "total_load_mw": 10062.0
+    },
+    {
+      "hour": "20:00",
+      "baseline_load_mw": 5110,
+      "ev_load_mw": 4862.0,
+      "total_load_mw": 9972.0
+    },
+    {
+      "hour": "21:00",
+      "baseline_load_mw": 4860,
+      "ev_load_mw": 4862.0,
+      "total_load_mw": 9722.0
+    },
+    {
+      "hour": "22:00",
+      "baseline_load_mw": 4520,
+      "ev_load_mw": 4862.0,
+      "total_load_mw": 9382.0
+    },
+    {
+      "hour": "23:00",
+      "baseline_load_mw": 3920,
+      "ev_load_mw": 1287.0,
+      "total_load_mw": 5207.0
+    }
+  ],
+  "recommended_actions": [
+    "Keep smart charging active through the evening peak",
+    "Activate local battery support",
+    "Run N-1 Guardian before approval",
+    "Generate operator report for morning planning review"
+  ],
+  "send_to_n1_payload": {
+    "selected_outage": "Line 17",
+    "reason": "EV charging pushes corridor loading above threshold"
+  },
+  "operator_report": "South Zone adds 7150.0 MW of charging demand. Peak loading moves from 0.91 to 44.08. Run GridGuardian N-1 Guardian before approval.",
+  "created_at": "2026-06-13T10:39:20.412286+00:00"
+}

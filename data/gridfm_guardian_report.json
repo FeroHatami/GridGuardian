@@ -1,0 +1,20 @@
+{
+  "scenario_name": "High EV charging + low solar evening ramp",
+  "scenario_description": "Evening demand rises as EV charging accelerates while solar output falls faster than wind and storage can compensate.",
+  "prediction_mode": "foundation-model assisted screening",
+  "predicted_risk_level": "high",
+  "predicted_overloaded_lines": [17, 10, 9],
+  "predicted_max_loading": 1.42,
+  "confidence": 0.87,
+  "inference_time_ms": 28,
+  "solver_validation": {
+    "status": "close_match",
+    "engine": "GridGuardian Physics Engine",
+    "validated_max_loading": 1.47
+  },
+  "validated_max_loading": 1.47,
+  "prediction_error_pct": 3.4,
+  "recommendation": "Route this case to GridGuardian N-1 Guardian for corrective action planning.",
+  "explanation": "Foundation-model assisted screening, solver validated. The foundation engine accelerates screening. It does not replace solver validation for critical grid decisions.",
+  "routed_to_n1_guardian": true
+}

@@ -1,0 +1,20 @@
+{
+  "selected_outage": "Line 17",
+  "top_contingencies": [
+    {"line": "Line 17", "max_loading": 1.73, "risk": "critical", "affected_area": "Western Corridor"},
+    {"line": "Line 9", "max_loading": 1.64, "risk": "critical", "affected_area": "East-West Transfer"},
+    {"line": "Line 1", "max_loading": 1.23, "risk": "warning", "affected_area": "North Intertie"},
+    {"line": "Line 3", "max_loading": 1.22, "risk": "warning", "affected_area": "Southern Load Pocket"},
+    {"line": "Line 19", "max_loading": 1.17, "risk": "watch", "affected_area": "Renewable Export Path"}
+  ],
+  "worst_overloaded_line": "Line 10",
+  "before_loading": 1.73,
+  "after_loading": 1.63,
+  "risk_reduction_pct": 5.8,
+  "recommended_action": "Switch Line 9 and prepare 80 MW redispatch from the southern reserve stack",
+  "solver_status": "validated_with_dc_power_flow",
+  "is_fully_safe": false,
+  "safety_status": "risk_reduced_but_not_safe",
+  "explanation": "GridGuardian screens N-1 contingencies, ranks dangerous failures, tests corrective actions, and explains the recommendation before the operator acts. The first corrective action reduces overload severity but does not fully restore the grid below safe limits. Further redispatch, curtailment, or multi-step optimization is required.",
+  "next_operator_action": "Approve a second-stage redispatch study and prepare flexible load curtailment if Line 10 remains above 1.0 loading."
+}

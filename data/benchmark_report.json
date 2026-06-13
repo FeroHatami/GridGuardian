@@ -1,0 +1,58 @@
+{
+  "compared_agents": [
+    {
+      "name": "Do-nothing agent",
+      "survival_time": 12,
+      "overload_count": 9,
+      "safety_corrections": 0,
+      "frequency_deviation": 0.38,
+      "reward": 41,
+      "operator_interventions": 6
+    },
+    {
+      "name": "Rule-based agent",
+      "survival_time": 27,
+      "overload_count": 5,
+      "safety_corrections": 2,
+      "frequency_deviation": 0.21,
+      "reward": 63,
+      "operator_interventions": 4
+    },
+    {
+      "name": "Safety-corrected agent",
+      "survival_time": 38,
+      "overload_count": 3,
+      "safety_corrections": 7,
+      "frequency_deviation": 0.16,
+      "reward": 76,
+      "operator_interventions": 3
+    },
+    {
+      "name": "GridGuardian agent",
+      "survival_time": 50,
+      "overload_count": 1,
+      "safety_corrections": 3,
+      "frequency_deviation": 0.06,
+      "reward": 91,
+      "operator_interventions": 1
+    },
+    {
+      "name": "Benchmark baseline",
+      "survival_time": 32,
+      "overload_count": 4,
+      "safety_corrections": 1,
+      "frequency_deviation": 0.19,
+      "reward": 68,
+      "operator_interventions": 4
+    }
+  ],
+  "metrics": [
+    "survival_time",
+    "overload_count",
+    "safety_corrections",
+    "frequency_deviation",
+    "reward",
+    "operator_interventions"
+  ],
+  "explanation": "GridGuardian evaluates agent behavior against baseline strategies before trusting recommendations. The GridGuardian agent is strongest on survival, overload reduction, and operator workload because recommendations are filtered by the safety layer and checked against validation metrics before presentation."
+}

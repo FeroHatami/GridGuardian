@@ -1,0 +1,263 @@
+{
+  "status": "completed",
+  "mode_label": "Autonomous simulation mode for overnight grid supervision.",
+  "shift_window": "22:00-06:00",
+  "started_at": "2026-06-13T10:39:53.922657+00:00",
+  "completed_at": "2026-06-13T10:39:53.922668+00:00",
+  "import_id": null,
+  "step_minutes": 60,
+  "timeline": [
+    {
+      "time": "22:00",
+      "agent": "North Zone Agent",
+      "event": "Autonomous supervision step completed",
+      "risk": "stable",
+      "risk_score": 42,
+      "frequency_hz": 50.0,
+      "action": "Balanced local reserve and monitored frequency",
+      "result": "No operator approval required",
+      "operator_note": "Continue monitoring overnight trend."
+    },
+    {
+      "time": "23:00",
+      "agent": "South Zone Agent",
+      "event": "EV load ramp detected",
+      "risk": "watch",
+      "risk_score": 54,
+      "frequency_hz": 49.96,
+      "action": "Triggered N-1 Guardian scan",
+      "result": "Line 17 risk increased",
+      "operator_note": "Monitor transformer margin and prepare redispatch."
+    },
+    {
+      "time": "00:00",
+      "agent": "West Zone Agent",
+      "event": "Line loading risk increased",
+      "risk": "elevated",
+      "risk_score": 66,
+      "frequency_hz": 49.91,
+      "action": "Prepared corrective recommendation",
+      "result": "Redispatch option queued",
+      "operator_note": "Keep Decision Support Mode active."
+    },
+    {
+      "time": "01:00",
+      "agent": "Renewable Balancing Agent",
+      "event": "Line loading risk increased",
+      "risk": "elevated",
+      "risk_score": 61,
+      "frequency_hz": 49.93,
+      "action": "Prepared corrective recommendation",
+      "result": "Redispatch option queued",
+      "operator_note": "Keep Decision Support Mode active."
+    },
+    {
+      "time": "02:00",
+      "agent": "Industrial Load Agent",
+      "event": "Autonomous supervision step completed",
+      "risk": "watch",
+      "risk_score": 49,
+      "frequency_hz": 49.98,
+      "action": "Balanced local reserve and monitored frequency",
+      "result": "No operator approval required",
+      "operator_note": "Continue monitoring overnight trend."
+    },
+    {
+      "time": "03:00",
+      "agent": "GridGuardian Safety Layer",
+      "event": "Autonomous supervision step completed",
+      "risk": "stable",
+      "risk_score": 43,
+      "frequency_hz": 50.01,
+      "action": "Balanced local reserve and monitored frequency",
+      "result": "No operator approval required",
+      "operator_note": "Continue monitoring overnight trend."
+    },
+    {
+      "time": "04:00",
+      "agent": "North Zone Agent",
+      "event": "Autonomous supervision step completed",
+      "risk": "stable",
+      "risk_score": 38,
+      "frequency_hz": 50.02,
+      "action": "Balanced local reserve and monitored frequency",
+      "result": "No operator approval required",
+      "operator_note": "Continue monitoring overnight trend."
+    },
+    {
+      "time": "05:00",
+      "agent": "South Zone Agent",
+      "event": "Autonomous supervision step completed",
+      "risk": "watch",
+      "risk_score": 45,
+      "frequency_hz": 49.97,
+      "action": "Balanced local reserve and monitored frequency",
+      "result": "No operator approval required",
+      "operator_note": "Continue monitoring overnight trend."
+    },
+    {
+      "time": "06:00",
+      "agent": "West Zone Agent",
+      "event": "Autonomous supervision step completed",
+      "risk": "watch",
+      "risk_score": 52,
+      "frequency_hz": 49.95,
+      "action": "Balanced local reserve and monitored frequency",
+      "result": "No operator approval required",
+      "operator_note": "Continue monitoring overnight trend."
+    }
+  ],
+  "frequency_history": [
+    {
+      "time": "22:00",
+      "frequency": 50.0
+    },
+    {
+      "time": "23:00",
+      "frequency": 49.96
+    },
+    {
+      "time": "00:00",
+      "frequency": 49.91
+    },
+    {
+      "time": "01:00",
+      "frequency": 49.93
+    },
+    {
+      "time": "02:00",
+      "frequency": 49.98
+    },
+    {
+      "time": "03:00",
+      "frequency": 50.01
+    },
+    {
+      "time": "04:00",
+      "frequency": 50.02
+    },
+    {
+      "time": "05:00",
+      "frequency": 49.97
+    },
+    {
+      "time": "06:00",
+      "frequency": 49.95
+    }
+  ],
+  "risk_history": [
+    {
+      "time": "22:00",
+      "risk": 42
+    },
+    {
+      "time": "23:00",
+      "risk": 54
+    },
+    {
+      "time": "00:00",
+      "risk": 66
+    },
+    {
+      "time": "01:00",
+      "risk": 61
+    },
+    {
+      "time": "02:00",
+      "risk": 49
+    },
+    {
+      "time": "03:00",
+      "risk": 43
+    },
+    {
+      "time": "04:00",
+      "risk": 38
+    },
+    {
+      "time": "05:00",
+      "risk": 45
+    },
+    {
+      "time": "06:00",
+      "risk": 52
+    }
+  ],
+  "agent_decisions": [
+    {
+      "time": "22:00",
+      "agent": "North Zone Agent",
+      "decision": "Balanced local reserve and monitored frequency",
+      "result": "No operator approval required"
+    },
+    {
+      "time": "23:00",
+      "agent": "South Zone Agent",
+      "decision": "Triggered N-1 Guardian scan",
+      "result": "Line 17 risk increased"
+    },
+    {
+      "time": "00:00",
+      "agent": "West Zone Agent",
+      "decision": "Prepared corrective recommendation",
+      "result": "Redispatch option queued"
+    },
+    {
+      "time": "01:00",
+      "agent": "Renewable Balancing Agent",
+      "decision": "Prepared corrective recommendation",
+      "result": "Redispatch option queued"
+    },
+    {
+      "time": "02:00",
+      "agent": "Industrial Load Agent",
+      "decision": "Balanced local reserve and monitored frequency",
+      "result": "No operator approval required"
+    },
+    {
+      "time": "03:00",
+      "agent": "GridGuardian Safety Layer",
+      "decision": "Balanced local reserve and monitored frequency",
+      "result": "No operator approval required"
+    },
+    {
+      "time": "04:00",
+      "agent": "North Zone Agent",
+      "decision": "Balanced local reserve and monitored frequency",
+      "result": "No operator approval required"
+    },
+    {
+      "time": "05:00",
+      "agent": "South Zone Agent",
+      "decision": "Balanced local reserve and monitored frequency",
+      "result": "No operator approval required"
+    },
+    {
+      "time": "06:00",
+      "agent": "West Zone Agent",
+      "decision": "Balanced local reserve and monitored frequency",
+      "result": "No operator approval required"
+    }
+  ],
+  "safety_interventions": [
+    {
+      "time": "00:00",
+      "agent": "West Zone Agent",
+      "intervention": "Safety correction applied before recommendation was trusted.",
+      "risk": "elevated"
+    },
+    {
+      "time": "01:00",
+      "agent": "Renewable Balancing Agent",
+      "intervention": "Safety correction applied before recommendation was trusted.",
+      "risk": "elevated"
+    },
+    {
+      "time": "03:00",
+      "agent": "GridGuardian Safety Layer",
+      "intervention": "Safety correction applied before recommendation was trusted.",
+      "risk": "stable"
+    }
+  ],
+  "morning_report": "Night Shift completed the 22:00-06:00 simulation. Autonomous agents detected the EV load ramp, triggered an N-1 scan when risk increased, applied safety corrections, and left a morning handoff recommending transformer-margin review and redispatch preparation before approving higher EV charging load."
+}
